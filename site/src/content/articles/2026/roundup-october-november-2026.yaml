@@ -1,0 +1,46 @@
+# Roundup. Each [n] in the text is a note below; notes name a record by its id, and the
+# jurisdiction, identifier, title, status, quote and link are read from the data at build time.
+title: "AI education policy, mid-October to November 2026"
+dek: "The Education Department proposed renaming AI as \"Super Intelligence\" in its grant priorities. Edictai records six records with activity in the period across five jurisdictions: three bills, none enacted, and three current documents."
+type: "Roundup"
+published: "2026-11-30"
+data_release: "November 2026"
+caption: "Jurisdictions with AI-in-education records active from October 18 to November 29, 2026, as recorded by Edictai."
+sketch_note: "ai becomes si"
+drawing: "calendar"
+brief:
+  - "The Education Department proposed on November 5 to replace \"Artificial Intelligence\" with \"Super Intelligence\" in its supplemental grant priorities and definitions."
+  - "Pennsylvania's SB 1505 would bar school entities from using AI to provide school-based mental health services, and it remains in committee."
+  - "Ohio's SB 326, which has passed one chamber, would require a half unit of computer science that includes AI instruction."
+  - "Minnesota State revised its student AI guide on November 20, adding a note that uploading copyrighted content without permission may violate copyright law."
+body:
+  - p: "The U.S. Department of Education proposed on November 5 to replace \"Artificial Intelligence\" with \"Super Intelligence,\" with limited exceptions, throughout its supplemental grant priorities and definitions [1]. This roundup lists what Edictai recorded between October 18 and November 29, 2026. It does not assess what these actions mean."
+  - p: "As of November 30, 2026, Edictai's records show six records with activity in the period across five jurisdictions. Two are federal, and Pennsylvania, Ohio, Minnesota and New Jersey have one each. Three are bills and three are documents. Two of the bills remain in committee and one has passed one chamber, so none is enacted. All three documents are current. This roundup describes four of the six."
+  - h: "Federal grant priorities"
+  - p: "The Education Department's notice is a proposal. It would amend the Department's supplemental grant priorities and definitions, including the priority on advancing AI in education and the definitions of AI and AI literacy [1]. With limited exceptions, it would use \"SI\" in place of \"AI\" in every use of the term [1]."
+  - p: "The proposal would also add AI-related activities. Under a proposed priority on career pathways and workforce readiness, one activity is promoting literacy efforts aligned with the five content areas and seven delivery principles of the Department of Labor's February 13, 2026 Artificial Intelligence Literacy Framework [2]. Another activity supports training for educators on age-appropriate methods for teaching the subject [3]."
+  - h: "Pennsylvania: AI in school mental health services"
+  - p: "Pennsylvania's SB 1505 was introduced and referred to the Education committee on October 26 [4]. It would bar school entities from using AI, AI chatbots or generative AI, including synthetic content, to provide students with services that would constitute the practice of a school-based mental health professional [4]."
+  - p: "The bill would also apply to vendors. It would bar an AI supplier from contracting with a school entity to provide an AI system programmed to deliver school-based mental health services [5]. It would also bar school entities from using an AI mental health system to diagnose, counsel or treat students, or to pose as a school counselor [6]."
+  - h: "Ohio: computer science and AI for graduation"
+  - p: "Ohio's SB 326 has passed one chamber and was referred to an education committee on November 10 [7]. It would require school districts to offer at least one-half unit of computer science. Starting with students who enter ninth grade on or after July 1, 2029, students would have to complete it to graduate [7]."
+  - p: "The half unit would have to include instruction in evolving areas of computer science such as AI, covering what it is, how it works and its impact on society [7]. Students could be exempted if they show competency in computer science and AI by completing \"seventy-five cumulative hours of structured content\" in both subjects from an approved provider [8]."
+  - h: "Minnesota State: student AI guide revised"
+  - p: "Minnesota State Colleges and Universities updated its systemwide Student Guide to AI on November 20 [9]. The guide is non-binding guidance for students, not a law. It tells them that using AI in ways an instructor does not allow can be considered academic dishonesty, and that submitting AI-generated work without citing it is plagiarism [9]."
+  - p: "The guide tells students to use system-approved AI tools when AI is allowed. It says some tools, such as read.ai, are not allowed because they can record or store private information without consent [10]. The November revision removed a statement that uploading others' work to Copilot does not violate copyright or privacy. It added a note that uploading copyrighted content without permission may violate copyright law [10]."
+  - p: "The guide also warns students that making deepfakes or using AI to impersonate someone is unethical and may violate the student code of conduct [11]."
+  - h: "What comes next"
+  - p: "The Education Department's priorities and definitions are proposed, not final [1]. Pennsylvania's SB 1505 remains in committee, with no action recorded since its October 26 referral [4]."
+  - p: "Ohio's SB 326 awaits action in the education committee it was referred to on November 10 [7]. If enacted as written, its graduation requirement would first apply to students entering ninth grade on or after July 1, 2029 [7]."
+notes:
+  - record: us-fr-2026-22615
+  - { record: us-fr-2026-22615, provision: 1 }
+  - { record: us-fr-2026-22615, provision: 2 }
+  - record: us-pa-2025-2026-sb-1505
+  - { record: us-pa-2025-2026-sb-1505, provision: 1 }
+  - { record: us-pa-2025-2026-sb-1505, provision: 2 }
+  - record: us-oh-2025-2026-sb-326
+  - { record: us-oh-2025-2026-sb-326, provision: 1 }
+  - record: us-mn-minnstate-student-guide-to-ai
+  - { record: us-mn-minnstate-student-guide-to-ai, provision: 1 }
+  - { record: us-mn-minnstate-student-guide-to-ai, provision: 2 }

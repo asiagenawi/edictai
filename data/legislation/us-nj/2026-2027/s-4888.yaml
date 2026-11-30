@@ -1,0 +1,41 @@
+id: us-nj-2026-2027-s-4888
+jurisdiction: us-nj
+session: 2026-2027
+identifier: S 4888
+title: Establishes Artificial Intelligence in Education Youth Advisory Council in DOE.
+classification: bill
+education_levels:
+  - k12
+topics:
+  - task-force
+summary: Establishes an Artificial Intelligence in Education Youth Advisory Council in the New Jersey
+  Department of Education.
+sponsors:
+  - name: Linda Greenstein
+    primary: true
+    party: D
+    chamber: lower
+actions:
+  - date: "2026-11-23"
+    description: Introduced in the Senate, Referred to Senate Education Committee
+    actor: upper
+    classification:
+      - introduction
+      - referral-committee
+versions:
+  - note: Introduced
+    date: "2026-11-24"
+    url: https://pub.njleg.gov/Bills/2026/S5000/4888_I1.HTM
+    media_type: text/html
+external_ids:
+  legiscan_bill_id: 2161055
+sources:
+  - url: https://www.njleg.state.nj.us/bill-search/2026/S4888
+    title: S 4888 bill page
+    kind: official
+    accessed: "2026-11-30"
+verification:
+  status: unverified
+  notes: Actions, sponsors, and versions from the LegiScan API (https://legiscan.com), CC BY 4.0; scope,
+    codes, summary, and provisions by the classifier from the bill text. Bill text unavailable (LegiScan
+    lists no text for this bill); classified from metadata.
