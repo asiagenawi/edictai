@@ -1,0 +1,131 @@
+id: us-tx-uhs-sam-07a13-ai-acceptable-use
+jurisdiction: us-tx
+issuer: us-tx-uh
+title: SAM 07.A.13 – Artificial Intelligence Acceptable Use
+classification: policy
+status: current
+education_levels:
+  - postsecondary
+topics:
+  - academic-integrity
+  - instructional-use
+  - procurement
+  - student-privacy
+  - data-governance
+  - institutional-operations
+  - synthetic-media
+summary: University of Houston System administrative policy setting acceptable-use rules for AI systems
+  by faculty, staff, and students at System universities. It adopts the AI Code of Ethics under Texas
+  Administrative Code Chapter 219, requires each university to designate an AI Risk Officer and to approve
+  AI systems before use, treats generative AI use on assignments as an academic integrity violation unless
+  the instructor allows it, and directs faculty to state acceptable student AI use in their syllabi.
+published: "2026-10-07"
+provisions:
+  - type: academic-integrity-rules
+    description: Unless the instructor specifies otherwise, using generative AI to create all or part
+      of an assignment violates the academic integrity provision of the student code of conduct.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.7
+      quote: '4.7. Student Use of AI: Student use of AI should be in accordance with Academic Integrity
+        policies. Unless otherwise specified by the instructor, it is a violation of the Academic
+
+        Integrity provision of the student code of conduct to use Generative AI to create
+
+        all or part of an assignment.'
+  - type: academic-integrity-rules
+    description: Instructors may set acceptable AI use for their courses and should specify acceptable
+      student AI use in the syllabus.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.6
+      quote: 'Faculty should specify the acceptable student use of AI Systems in
+
+        their syllabus for their specific class/classes.'
+  - type: limits-ai-instructional-use
+    description: Prohibits students from uploading course content, including readings and class recordings,
+      to AI systems unless the instructor authorizes it.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.8
+      quote: '4.8. Student Uploading of Course Content to AI Systems – Uploading course content
+
+        including text, video, readings, or class recordings in AI Systems is prohibited unless
+
+        specifically authorized by the instructor.'
+  - type: procurement-standards
+    description: All AI systems or products with embedded AI must be reviewed and approved for security
+      and privacy before adoption, whether purchased or free; heightened-scrutiny AI systems require a
+      written risk assessment and AI Risk Officer approval.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.4
+      quote: 'All AI Systems or products with embedded AI functions must be reviewed
+
+        and approved for compliance with security and privacy before adoption for University
+
+        business whether purchased or provided for free.'
+  - type: procurement-standards
+    description: Each System university must designate an AI Risk Officer who maintains and publishes
+      a list of approved AI systems and oversees approval processes under TAC Chapter 219.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.3
+      quote: 'Each System university shall designate an AI Risk Officer responsible
+
+        for maintaining and publishing a list of University approved AI Systems'
+  - type: restricts-student-data-use
+    description: Use of Level 1 data, including FERPA-protected student education records, in AI systems
+      must follow System data protection requirements, and the AI systems must be approved for that purpose.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.9
+      quote: 'The use of Level 1 data (including
+
+        student education records subject to FERPA) in AI Systems must comply with data protection
+
+        requirements outlined in SAM 07.A.08, Data Classification and Protection and the AI Systems must
+        be approved for that purpose.'
+  - type: addresses-deepfakes
+    description: Forbids using generative AI to create harmful content such as deepfakes, malware, or
+      disinformation.
+    education_levels:
+      - postsecondary
+    citation:
+      source_url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+      locator: Section 4.11
+      quote: 'The use of Generative
+
+        AI Systems for creating harmful content, such as deepfakes, malware or viruses that
+
+        might have potential circumvention of security control measures, or misrepresentation
+
+        or disinformation, is strictly forbidden.'
+sources:
+  - url: https://uhsystem.edu/resources/compliance-ethics/uhs-policies/sams/07-information-technology/07a13/index.php
+    title: 07.A.13 – Artificial Intelligence Acceptable Use
+    publisher: University of Houston System
+    kind: official
+    accessed: "2026-12-01"
+  - url: https://uhsystem.edu/offices/information-security/resources/artificial-intelligence/index.php
+    publisher: University of Houston System
+    kind: official
+    accessed: "2026-12-01"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-01"
+  method: change-watcher
+  notes: Found by the change watcher on https://uhsystem.edu/offices/information-security/resources/artificial-intelligence/index.php
+    (observed 2026-12-01); fields checked against the source text by claude-opus-5-5.
