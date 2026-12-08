@@ -1,0 +1,90 @@
+id: us-mi-2025-2026-sb-1239
+jurisdiction: us-mi
+session: 2025-2026
+identifier: SB 1239
+title: 'Education: other; policies regarding artificial intelligence; require schools to create. Amends
+  1976 PA 451 (MCL 380.1 - 380.1852) by adding sec. 1314.'
+classification: bill
+education_levels:
+  - k12
+topics:
+  - local-policy-requirement
+  - instructional-use
+  - academic-integrity
+  - assessment
+  - educator-training
+summary: Requires school districts, intermediate school districts, and public school academies in Michigan
+  to develop AI policies by August 1, 2027 covering pupil and staff use. Policies must address generative
+  AI use, AI in grading, discipline and appeals, AI detection software, and staff training.
+provisions:
+  - type: requires-local-ai-policy
+    description: Districts and public school academies must develop policies on AI use by school personnel
+      and pupils by August 1, 2027.
+    citation:
+      source_url: https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1239.htm
+      locator: Sec. 1314(1)
+      quote: the board of a school district or intermediate school district or board of directors of a
+        public school academy shall develop, and provide to schools, policies regarding the use of artificial
+        intelligence by school personnel and pupils.
+  - type: academic-integrity-rules
+    description: Policies must set disciplinary measures and an appeal process for pupils suspected of
+      improper AI use.
+    citation:
+      source_url: https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1239.htm
+      locator: Sec. 1314(1)(c)
+      quote: Disciplinary measures to be taken if a pupil is suspected of using artificial intelligence
+        in a manner contrary to the policies developed under this section.
+  - type: regulates-ai-assessment
+    description: Policies must set guidelines on AI in grading, requiring disclosure to pupils if used
+      in evaluating work.
+    citation:
+      source_url: https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1239.htm
+      locator: Sec. 1314(1)(b)
+      quote: If the guidelines under this subdivision allow for the use of artificial intelligence in
+        evaluating pupils' work, that use must be disclosed to pupils and must conform to all applicable
+        state and federal privacy laws.
+  - type: educator-pd-requirement
+    description: Policies must include a plan for training school personnel on proper AI use.
+    citation:
+      source_url: https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1239.htm
+      locator: Sec. 1314(1)(e)
+      quote: A plan for how school personnel will receive training on the proper use of artificial intelligence
+        and the policies developed under this section.
+sponsors:
+  - name: Jeff Irwin
+    primary: true
+    party: D
+    chamber: upper
+actions:
+  - date: "2026-12-03"
+    description: Introduced By Senator Jeff Irwin
+    actor: upper
+    classification:
+      - introduction
+  - date: "2026-12-03"
+    description: Referred To Committee On Education
+    actor: upper
+    classification:
+      - referral-committee
+versions:
+  - note: Introduced
+    date: "2026-12-03"
+    url: https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1239.htm
+    media_type: text/html
+external_ids:
+  legiscan_bill_id: 2165896
+sources:
+  - url: https://legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-1239
+    title: SB 1239 bill page
+    kind: official
+    accessed: "2026-12-08"
+  - url: https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2026-SIB-1239.htm
+    title: SB 1239 text (Introduced)
+    kind: official
+    accessed: "2026-12-08"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-08"
+  method: legiscan-text+classifier
+  notes: Actions, sponsors, and versions from the LegiScan API (https://legiscan.com), CC BY 4.0; scope,
+    codes, summary, and provisions by the classifier from the bill text.
