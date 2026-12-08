@@ -1,0 +1,61 @@
+# Explainer. Each [n] in the text is a note below; notes name a record by its id, and the
+# jurisdiction, identifier, title, status, quote and link are read from the data at build time.
+title: "How laws, rules and guidance set academic integrity rules for AI"
+dek: "Two enacted laws, in Utah and Oklahoma, and a Florida board rule set academic integrity rules for student AI use. Non-binding guidance and university policies set most others, three bills remain in committee and seven did not pass."
+type: "Explainer"
+published: "2026-12-08"
+data_release: "December 2026"
+caption: "States with laws, rules, guidance or bills setting academic integrity rules for AI use, as recorded by Edictai in December 2026."
+sketch_note: "ask before using ai"
+drawing: "map"
+brief:
+  - "Utah's H.B. 273 requires a model policy that bars student use of generative AI on academic work unless an educator authorizes it."
+  - "A Florida board rule requires local policies to address plagiarism, permitted classroom use and checks that students wrote their own work."
+  - "Guidance and a model policy in California, Hawaii and Indiana advise against using AI detection tools as the only basis for discipline."
+  - "Bills in Michigan, North Carolina and South Carolina that would set discipline or permission rules remain in committee."
+body:
+  - p: "Utah's H.B. 273, signed March 18, requires the state board's model AI use policy to bar students from using generative AI to complete academic work unless an educator authorizes it for a specific instructional purpose [1]. Each local education agency must adopt its own AI use policy based on that model, and the model becomes the default for any agency that does not adopt one [2]."
+  - p: "As of December 2026, Edictai's records show 23 records with an academic integrity rule for AI in 16 jurisdictions. Of the 12 bills among them, two are enacted, three remain in committee and seven did not pass. The other 11 are documents, including state guidance, a model policy, a state board rule and university system policies. The rules take a few recurring forms: permission from the instructor, disclosure and citation, rules on AI detection software, and required local policies with discipline."
+  - h: "Permission from the instructor"
+  - p: "The University of Houston System sets a similar default for college students. Unless the instructor specifies otherwise, using generative AI to create all or part of an assignment violates the academic integrity provision of the student code of conduct [3]. Faculty should state acceptable student AI use in each course syllabus [4]."
+  - p: "South Carolina's H. 5253, in the House Committee on Education and Public Works since February 24, would require school entities to adopt policies on student use of generative AI for coursework and would bar its use on graded assignments unless a teacher expressly authorizes it [5]."
+  - p: "Florida's SB 1194, which died in committee on March 13, would have required State Board policy to allow student AI use only with a teacher's express permission and to require students to disclose how they used AI [6]."
+  - h: "Disclosure, citation and plagiarism"
+  - p: "Guidance from several state education departments, which is not binding, treats uncited AI work as plagiarism. The Hawaii State Department of Education tells students to declare any AI use in assignments and says that using AI to complete assignments without proper citation is plagiarism [7]. Alaska's framework, which offers recommendations rather than mandates, recommends district policies that require students to disclose and cite AI use [8]."
+  - p: "Georgia's guidance advises that AI-generated content be clearly identified in student submissions and suggests districts consider AI attribution policies alongside their existing academic integrity policies [9]. At the college level, Minnesota State's systemwide student guide says that using AI in ways an instructor does not allow can be academic dishonesty, and that submitting AI-generated work without citing it is plagiarism [10]."
+  - h: "AI detection tools"
+  - p: "The California Department of Education's model policy, which districts may adapt but need not adopt, says AI detection software should not be the sole basis for discipline or a grade penalty [11]. Hawaii's guidance for employees advises against relying only on detection tools to determine plagiarism, citing their limitations [12]. Indiana's guidance advises schools to reconsider using detection tools as the only source of intervention for academic dishonesty [13]."
+  - p: "Arizona's HB 4040, which did not pass, would have required district and charter governing bodies to adopt policies designed to detect and prevent unauthorized student AI use on coursework [14]. Any detection system would have needed a person to review each flagged assignment [15]. State universities would have needed parallel policies with a process for students whose work was flagged as AI-generated [16]."
+  - h: "Required local policies and discipline"
+  - p: "Florida's State Board of Education rule, effective October 29, requires each district and charter school board to address academic integrity in the use of AI instructional tools [17]. Local policies must cover student plagiarism, permissible classroom use and verification of student-authored work [17]. Boards must adopt the amendment to their internet safety policies by July 1, 2027 [18]."
+  - p: "Michigan's SB 1239, introduced December 3, would require district and academy policies to set disciplinary measures and an appeal process for pupils suspected of using AI contrary to those policies [19]. The bill would set an August 1, 2027 deadline for those policies [20]."
+  - p: "North Carolina's H 1161, referred to the House Appropriations Committee on May 4, would let local boards adopt student AI policies that include discipline for unauthorized use, up to holding a student back a grade for repeated violations [21]."
+  - h: "Oklahoma's graduation waiver and guidance"
+  - p: "Oklahoma's HB 3021, approved by the governor on May 19, ties a graduation option to work done without AI. A district may waive Oklahoma history graduation requirements for certain students who complete a project or paper without AI assistance, subject to district approval [22]."
+  - p: "The Oklahoma State Department of Education's guidance, revised in July 2026, sets out academic integrity guidelines for student AI use. They include an AI acceptable use rating scale for assignments [23]."
+  - h: "What comes next"
+  - p: "Florida districts and charter boards have until July 1, 2027 to adopt their AI amendments, including the academic integrity provisions [18]. Michigan's SB 1239 is in the Senate Committee on Education, where it was referred on the day it was introduced, and would set the same August 1, 2027 date for local policies if enacted [20]."
+notes:
+  - { record: us-ut-2026-hb-273, provision: 3 }
+  - { record: us-ut-2026-hb-273, provision: 1 }
+  - record: us-tx-uhs-sam-07a13-ai-acceptable-use
+  - { record: us-tx-uhs-sam-07a13-ai-acceptable-use, provision: 1 }
+  - { record: us-sc-2025-2026-h-5253, provision: 3 }
+  - { record: us-fl-2026-sb-1194, provision: 1 }
+  - record: us-hi-hidoe-ai-guidance-students
+  - { record: us-ak-deed-k12-ai-framework, provision: 1 }
+  - { record: us-ga-gadoe-leveraging-ai-k12, provision: 2 }
+  - record: us-mn-minnstate-student-guide-to-ai
+  - record: us-ca-cde-ai-model-policy
+  - record: us-hi-hidoe-ai-guidance-employees
+  - record: us-in-idoe-ai-guidance
+  - { record: us-az-2026-hb-4040, provision: 1 }
+  - { record: us-az-2026-hb-4040, provision: 2 }
+  - { record: us-az-2026-hb-4040, provision: 4 }
+  - { record: us-fl-sbe-rule-6a-1-0957-ai-instructional-tools, provision: 4 }
+  - record: us-fl-sbe-rule-6a-1-0957-ai-instructional-tools
+  - { record: us-mi-2025-2026-sb-1239, provision: 1 }
+  - record: us-mi-2025-2026-sb-1239
+  - record: us-nc-2025-2026-h-1161
+  - record: us-ok-2025-2026-hb-3021
+  - record: us-ok-osde-ai-guidance

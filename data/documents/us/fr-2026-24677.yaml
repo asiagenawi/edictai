@@ -1,0 +1,26 @@
+id: us-fr-2026-24677
+jurisdiction: us
+issuer: us-ed
+title: Notice of the Rescission of Guidance Documents
+classification: policy
+status: current
+education_levels:
+  - k12
+  - postsecondary
+topics:
+  - equity-access
+summary: Announces the Department of Education's rescission of 118 guidance documents as outdated or in
+  conflict with law and presidential priorities. The list includes the 2024 guide on avoiding the discriminatory
+  use of artificial intelligence, which was issued under a rescinded executive order.
+published: "2026-12-04"
+sources:
+  - url: https://www.federalregister.gov/documents/2026/12/04/2026-24677/notice-of-the-rescission-of-guidance-documents
+    title: Notice of the Rescission of Guidance Documents (91 FR 79690), FR Doc. 2026-24677
+    publisher: Federal Register
+    kind: official
+    accessed: "2026-12-08"
+verification:
+  status: unverified
+  notes: Dates and identifiers from the Federal Register API; scope, codes, summary, and provisions by
+    the classifier from the document text. Status not checked against later Federal Register documents.
+    No quoted provisions.
