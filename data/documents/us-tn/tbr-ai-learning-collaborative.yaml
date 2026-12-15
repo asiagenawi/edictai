@@ -1,0 +1,29 @@
+id: us-tn-tbr-ai-learning-collaborative
+jurisdiction: us-tn
+issuer: us-tn-higher-ed-agency-2
+title: TBR AI Learning Collaborative and Resources
+classification: program
+status: current
+education_levels:
+  - postsecondary
+topics:
+  - educator-training
+  - ai-literacy
+  - instructional-use
+  - institutional-operations
+summary: The Tennessee Board of Regents' AI Learning Collaborative coordinates AI guidance, resources,
+  and professional learning across the TBR system. It runs the Bridging Minds and Machines resource hub,
+  a monthly Tech Talk Tuesday webinar series, the TBR AI Exchange database of use cases, and customized
+  AI training on request. The page also links to TBR's AI Blueprint.
+sources:
+  - url: https://www.tbr.edu/academics/ai-learning-collaborative-and-resources
+    title: AI Learning Collaborative and Resources
+    publisher: Tennessee Board of Regents
+    kind: official
+    accessed: "2026-12-15"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-15"
+  method: change-watcher
+  notes: Found by the change watcher on https://www.tbr.edu/academics/ai-learning-collaborative-and-resources
+    (observed 2026-12-11); fields checked against the source text by claude-opus-5-5.
