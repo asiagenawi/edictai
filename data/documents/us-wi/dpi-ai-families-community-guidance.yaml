@@ -1,0 +1,49 @@
+id: us-wi-dpi-ai-families-community-guidance
+jurisdiction: us-wi
+issuer: us-wi-k12-agency
+title: AI Guidance for the School District Community and Families
+classification: guidance
+status: current
+education_levels:
+  - k12
+topics:
+  - ai-literacy
+  - instructional-use
+  - safety-wellbeing
+  - student-privacy
+  - equity-access
+summary: Wisconsin Department of Public Instruction web guidance for families and school communities on
+  AI in K-12 education. It explains what AI is and its opportunities and risks, and offers suggestions
+  and conversation starters for supporting children's learning, privacy, and well-being at home. It also
+  describes how families can stay informed, ask schools about approved tools and access, and take part
+  in school decisions about AI.
+provisions:
+  - type: requires-disclosure
+    description: States that schools are responsible for explaining to families how approved AI tools
+      are used, what student information may be collected, and what safeguards are in place.
+    education_levels:
+      - k12
+    citation:
+      source_url: https://dpi.wi.gov/imt/ai-guidance/families-community
+      locator: Safety, Privacy, and Well-being
+      quote: Schools also have a responsibility to explain how approved AI tools are used, what student
+        information may be collected, and what safeguards are in place.
+related:
+  - us-wi-dpi-ai-student-services-guidance
+  - us-wi-dpi-ai-guidance-k12-library-education
+sources:
+  - url: https://dpi.wi.gov/imt/ai-guidance/families-community
+    title: AI Guidance for the School District Community and Families
+    publisher: Wisconsin Department of Public Instruction
+    kind: official
+    accessed: "2026-12-15"
+  - url: https://dpi.wi.gov/imt/ai-guidance/wisconsins-dpi-ai-guidance-hub
+    publisher: Wisconsin Department of Public Instruction
+    kind: official
+    accessed: "2026-12-15"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-15"
+  method: change-watcher
+  notes: Found by the change watcher on https://dpi.wi.gov/imt/ai-guidance/wisconsins-dpi-ai-guidance-hub
+    (observed 2026-12-11); fields checked against the source text by claude-opus-5-5.
