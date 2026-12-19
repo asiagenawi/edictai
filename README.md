@@ -1,5 +1,10 @@
 # Edictai
 
+[![Weekly update](https://github.com/asiagenawi/edictai/actions/workflows/weekly.yml/badge.svg?branch=master)](https://github.com/asiagenawi/edictai/actions/workflows/weekly.yml)
+[![Watched pages](https://github.com/asiagenawi/edictai/actions/workflows/watch.yml/badge.svg?branch=master)](https://github.com/asiagenawi/edictai/actions/workflows/watch.yml)
+[![Deploy](https://github.com/asiagenawi/edictai/actions/workflows/deploy-frontend.yml/badge.svg?branch=master)](https://github.com/asiagenawi/edictai/actions/workflows/deploy-frontend.yml)
+[![CI](https://github.com/asiagenawi/edictai/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/asiagenawi/edictai/actions/workflows/ci.yml)
+
 Edictai is an open dataset of artificial intelligence policy in US education, covering
 K-12 and higher education in all 50 states, the District of Columbia, and the federal
 government. Every record is a plain-text YAML file in this repository, checked against a
