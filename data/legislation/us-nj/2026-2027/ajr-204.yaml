@@ -1,0 +1,59 @@
+id: us-nj-2026-2027-ajr-204
+jurisdiction: us-nj
+session: 2026-2027
+identifier: AJR 204
+title: Urges Google to allow school districts to disable artificial intelligence in educational technology
+  products without loss of access to other products.
+classification: joint-resolution
+education_levels:
+  - k12
+topics:
+  - instructional-use
+  - procurement
+summary: Urges Google to provide Google Search to school districts without Gemini integration. Urges Google
+  and other technology companies to let school districts disable AI features in educational technology
+  products without losing access to other products.
+provisions:
+  - type: limits-ai-instructional-use
+    description: Urges technology companies to let school districts disable AI features in all educational
+      technology products without loss of access to other products.
+    citation:
+      source_url: https://pub.njleg.gov/Bills/2026/AJR/204_I1.HTM
+      locator: Resolution clause 2
+      quote: The State of New Jersey urges Google and other technology companies to allow school districts
+        to disable artificial intelligence features in all educational technology products without loss
+        of access to other products.
+sponsors:
+  - name: Andrea Katz
+    primary: true
+    party: D
+    chamber: lower
+actions:
+  - date: "2026-12-10"
+    description: Introduced, Referred to Assembly Education Committee
+    actor: lower
+    classification:
+      - introduction
+      - referral-committee
+versions:
+  - note: Introduced
+    date: "2026-12-11"
+    url: https://pub.njleg.gov/Bills/2026/AJR/204_I1.HTM
+    media_type: text/html
+external_ids:
+  legiscan_bill_id: 2166531
+sources:
+  - url: https://www.njleg.state.nj.us/bill-search/2026/AJR204
+    title: AJR 204 bill page
+    kind: official
+    accessed: "2026-12-19"
+  - url: https://pub.njleg.gov/Bills/2026/AJR/204_I1.HTM
+    title: AJR 204 text (Introduced)
+    kind: official
+    accessed: "2026-12-19"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-19"
+  method: legiscan-text+classifier
+  notes: Actions, sponsors, and versions from the LegiScan API (https://legiscan.com), CC BY 4.0; scope,
+    codes, summary, and provisions by the classifier from the bill text.

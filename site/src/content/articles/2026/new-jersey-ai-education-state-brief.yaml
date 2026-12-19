@@ -1,0 +1,63 @@
+# State brief. Each [n] in the text is a note below; notes name a record by its id, and the
+# jurisdiction, identifier, title, status, quote and link are read from the data at build time.
+title: "What New Jersey's AI bills would require of schools and colleges"
+dek: "Edictai's records show no enacted New Jersey law on AI in schools or colleges. Of 26 bills and resolutions, one has passed the Assembly, 18 remain in committee and seven did not pass. A 2023 executive order created an AI task force."
+type: "State brief"
+published: "2026-12-19"
+data_release: "December 2026"
+caption: "New Jersey, whose AI education bills and executive order Edictai had recorded as of December 2026."
+sketch_note: "all still bills"
+drawing: "gavel"
+brief:
+  - "Edictai's records show no enacted New Jersey law on AI in K-12 or higher education, and a 2023 executive order created an AI task force."
+  - "A 1323, which passed the Assembly 78-1, would require school boards that use AI surveillance systems to adopt a policy, post signs and give it to parents."
+  - "Paired Assembly and Senate bills would require district AI policies, a state model policy, AI instruction in grades K-12, and AI degree programs at public colleges."
+  - "In December, a bill that would require school staff to be natural persons cleared an Assembly committee, and resolutions were introduced urging Google to let districts turn off AI features."
+body:
+  - p: "A 1323 would require New Jersey school boards that use surveillance systems with artificial intelligence capabilities to adopt a policy on how those systems are used [1]. It passed the Assembly on February 24 and is the only New Jersey AI-in-education bill in Edictai's records to have passed a chamber [1]."
+  - p: "As of December 2026, Edictai's records show 27 New Jersey records on AI in K-12 and higher education: 26 bills and resolutions and one executive order. None of the bills has been enacted. Of the 26, 18 remain in committee, one has passed a chamber and seven did not pass. Many of the pending bills come in matching Assembly and Senate versions."
+  - h: "The governor's AI task force"
+  - p: "Executive Order No. 346, signed by Governor Phil Murphy on October 10, 2023, established an Artificial Intelligence Task Force to report findings and recommendations within 12 months [2]. Its members include the Commissioner of Education and the Secretary of Higher Education [2]. Edictai lists the order as active [2]."
+  - h: "AI surveillance in schools"
+  - p: "Under A 1323, a school board that uses an AI-capable surveillance system would have to adopt a policy covering what information the system collects and how that information is used and accessed [1]. The board would also have to post signs saying such a system is in use and distribute the policy to parents and guardians [3]."
+  - p: "The Assembly vote was 78-1-0, and the Senate received the bill on March 2 and referred it to its Education Committee [1]. The Senate version, S 3883, was introduced on March 12 and is before the same committee [4]."
+  - h: "District AI policies and AI instruction"
+  - p: "S 4469 and its Assembly version, A 5184, would require each district board of education to adopt and review every year a policy on the responsible use of AI in its schools [5] [6]. The policy would have to address equity in student access to AI, including for students with disabilities and English language learners [7]. The Commissioner of Education would develop a model policy [8]."
+  - p: "A 5292 covers instructional technology, which the bill defines to include AI tools. The commissioner would write K-12 guidelines on such technology to help boards develop their policies [9]. Each board would then adopt a policy on the use of instructional technology [10]."
+  - p: "A 4352 and S 2862 would require each school district to teach about AI in grades K-12, covering general AI concepts, the foundational skills needed to use AI, and responsible and ethical use [11] [12]."
+  - h: "Bills and resolutions acted on in December"
+  - p: "A 5529 would require public school employees, and contractors who work in public schools, including charter and renaissance schools, to be natural persons [13]. The bill's statement says this is meant to keep roles such as teacher and counselor filled by humans rather than AI [13]. An Assembly committee reported the bill with amendments on December 7 [13]. Its Senate version, S 4795, was introduced on October 8 and remains in committee [14]."
+  - p: "Joint resolutions AJR 204 and SJR 167, introduced on December 10, would urge Google and other technology companies to let school districts turn off AI features in all educational technology products without losing access to other products [15] [16]. As resolutions, they would urge these steps, not require them."
+  - h: "Colleges and AI workforce bills"
+  - p: "A 4352 and S 2862 also cover higher education. Each public college and university would have to offer certificate and degree programs in AI [17]. The Secretary of Higher Education would develop model AI curricula for public four-year institutions and for county colleges [18]."
+  - p: "A 5316 and S 4458 would create the New Jersey Artificial Intelligence Workforce Transition Act, under which county colleges would develop a modular credential framework prioritizing shortage fields, AI systems oversight among them [19] [20]. The Secretary of Higher Education would recommend a performance supplement to county college aid, with an extra $1,500 for each graduate who was an AI-displaced worker before enrolling [21]. A 3072 would set up a grant program in the secretary's office for nonprofits that provide AI education and training [22]."
+  - h: "Bias audits and impact assessments"
+  - p: "A 5550 and S 4239 would subject high-risk algorithmic systems used by state entities to bias audits, and the bills define those systems to include ones that may affect a person's access to education [23] [24]. S 1840 defines high-risk AI systems to include AI used in education and would subject them to impact assessment requirements [25]."
+  - h: "What happens next"
+  - p: "A 5529 has been reported out of committee with amendments and is at second reading in the Assembly [13]. A 1323 and its Senate version, S 3883, are both before the Senate Education Committee [1] [4]. The December resolutions were referred to the Assembly and Senate education committees [15] [16]."
+notes:
+  - record: us-nj-2026-2027-a-1323
+  - record: us-nj-eo-346
+  - { record: us-nj-2026-2027-a-1323, provision: 1 }
+  - record: us-nj-2026-2027-s-3883
+  - record: us-nj-2026-2027-s-4469
+  - record: us-nj-2026-2027-a-5184
+  - { record: us-nj-2026-2027-s-4469, provision: 1 }
+  - { record: us-nj-2026-2027-s-4469, provision: 2 }
+  - record: us-nj-2026-2027-a-5292
+  - { record: us-nj-2026-2027-a-5292, provision: 1 }
+  - record: us-nj-2026-2027-a-4352
+  - record: us-nj-2026-2027-s-2862
+  - record: us-nj-2026-2027-a-5529
+  - record: us-nj-2026-2027-s-4795
+  - record: us-nj-2026-2027-ajr-204
+  - record: us-nj-2026-2027-sjr-167
+  - { record: us-nj-2026-2027-a-4352, provision: 1 }
+  - { record: us-nj-2026-2027-a-4352, provision: 2 }
+  - record: us-nj-2026-2027-a-5316
+  - record: us-nj-2026-2027-s-4458
+  - { record: us-nj-2026-2027-a-5316, provision: 1 }
+  - record: us-nj-2026-2027-a-3072
+  - record: us-nj-2026-2027-a-5550
+  - record: us-nj-2026-2027-s-4239
+  - { record: us-nj-2026-2027-s-1840, provision: 1 }
