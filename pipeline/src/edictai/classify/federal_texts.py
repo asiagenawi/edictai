@@ -246,44 +246,47 @@ def fetch_federal_texts(
     store = TextStore(cp.texts)
     result = FetchResult()
     say = progress or (lambda _m: None)
-    for key, row in rows:
-        try:
-            if row.get("source") == "federal_register":
-                meta, _text, queried = _fr_text(fetcher, store, key, row, refresh_extract)
-                if queried:
-                    say(f"federal register {row['document_number']} ({key})")
-            else:
-                versions = order_versions(fetcher.bill_versions(row))
-                versions = [v for v in versions if version_id(v)]
-                if not versions:
-                    result.no_text.append(key)
-                    store.store(
-                        key,
-                        {
-                            "doc_id": f"none-{key}",
-                            "key": key,
-                            "status": UNAVAILABLE,
-                            "reason": "Congress.gov lists no text for this bill",
-                        },
-                        None,
+    # Saved even when the loop ends early, so texts already fetched are kept.
+    try:
+        for key, row in rows:
+            try:
+                if row.get("source") == "federal_register":
+                    meta, _text, queried = _fr_text(fetcher, store, key, row, refresh_extract)
+                    if queried:
+                        say(f"federal register {row['document_number']} ({key})")
+                else:
+                    versions = order_versions(fetcher.bill_versions(row))
+                    versions = [v for v in versions if version_id(v)]
+                    if not versions:
+                        result.no_text.append(key)
+                        store.store(
+                            key,
+                            {
+                                "doc_id": f"none-{key}",
+                                "key": key,
+                                "status": UNAVAILABLE,
+                                "reason": "Congress.gov lists no text for this bill",
+                            },
+                            None,
+                        )
+                        continue
+                    meta, _text, queried = _bill_document(
+                        fetcher, store, key, versions[-1], refresh_extract
                     )
-                    continue
-                meta, _text, queried = _bill_document(
-                    fetcher, store, key, versions[-1], refresh_extract
-                )
-                if queried:
-                    say(f"congress.gov {meta['doc_id']} ({key})")
-            store.by_key()[key] = meta["doc_id"]
-            (result.fetched if queried else result.cached).append(key)
-            if meta.get("status") != OK:
-                result.unavailable.append((key, str(meta.get("reason"))))
-            if version != "latest" and row.get("source") == "congress":
-                _earlier(fetcher, store, key, versions, version, refresh_extract, result)
-        except _OutOfBudget:
-            result.skipped_budget.append(key)
-        except (CongressError, HTTPError, ValueError) as exc:
-            result.errors.append((key, str(exc)))
-    store.save_index()
+                    if queried:
+                        say(f"congress.gov {meta['doc_id']} ({key})")
+                store.by_key()[key] = meta["doc_id"]
+                (result.fetched if queried else result.cached).append(key)
+                if meta.get("status") != OK:
+                    result.unavailable.append((key, str(meta.get("reason"))))
+                if version != "latest" and row.get("source") == "congress":
+                    _earlier(fetcher, store, key, versions, version, refresh_extract, result)
+            except _OutOfBudget:
+                result.skipped_budget.append(key)
+            except (CongressError, HTTPError, ValueError) as exc:
+                result.errors.append((key, str(exc)))
+    finally:
+        store.save_index()
     result.queries = fetcher.queries
     result.month_total = fetcher.queries
     return result

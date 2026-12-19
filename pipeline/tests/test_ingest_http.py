@@ -20,6 +20,11 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b"0123456789")
             self.wfile.flush()
             self.close_connection = True
+        elif self.path.startswith("/limited"):
+            self.send_response(429)
+            self.send_header("Retry-After", "7")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
         elif self.path.startswith("/busy"):
             self.send_error(503)
         elif self.path.startswith("/missing"):
@@ -103,3 +108,29 @@ def test_retrying_backs_off_then_gives_up():
     with pytest.raises(HTTPError):
         retrying(missing, sleep=slept.append)
     assert len(calls) == 1
+
+
+def test_retrying_honours_retry_after_up_to_a_cap():
+    from edictai.ingest.http import MAX_RETRY_AFTER, retry_after, retrying
+
+    assert retry_after("120") == 120.0
+    assert retry_after("Wed, 21 Oct 2026 07:28:00 GMT") is None
+    assert retry_after(None) is None and retry_after("-5") is None
+
+    for asked, expected in ((120.0, 120.0), (5.0, 30.0), (10_000.0, MAX_RETRY_AFTER)):
+        slept, calls = [], []
+
+        def limited(asked=asked, calls=calls):
+            calls.append(1)
+            if len(calls) == 1:
+                raise HTTPError("HTTP 429 from x", status=429, retryable=True, retry_after=asked)
+            return b"ok"
+
+        assert retrying(limited, sleep=slept.append) == b"ok"
+        assert slept == [expected]
+
+
+def test_retry_after_header_is_read(server):
+    with pytest.raises(HTTPError) as exc:
+        urllib_transport(timeout=5)(f"{server}/limited", {}, {})
+    assert exc.value.status == 429 and exc.value.retry_after == 7.0

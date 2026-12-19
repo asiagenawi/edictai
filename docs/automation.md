@@ -27,8 +27,8 @@ fails, nothing is merged; it opens or comments on one issue instead.
 | Classify new candidates | `edictai classify run` | Triage, text fetching, and full judgments for state and federal candidates. |
 | Import | `edictai classify import --strict-quotes` | Turns the in-scope judgments into records. |
 | Validate records | `edictai validate --strict` | |
-| Pipeline tests | `pytest` | |
 | Build | `edictai build --no-parquet` | |
+| Pipeline tests | `pytest` | After the build, so the check that published articles cite only records in the data runs on this week's data. |
 | API tests | `pytest api/tests` | In a separate virtual environment from `api/requirements-dev.txt`, after the build so the built-database tests read this week's data. |
 | Node | `actions/setup-node` | Node 22, for the site build that gates the article. Allowed to fail. |
 | Site dependencies | `npm ci` in `site/` | Allowed to fail. |
@@ -38,10 +38,19 @@ fails, nothing is merged; it opens or comments on one issue instead.
 | Merge the pull request and deploy the site | `gh pr merge`, `gh workflow run` | Merges the pull request (squash) when it was opened, then runs `gh workflow run deploy-frontend.yml`. |
 | Upload the run's files | `actions/upload-artifact` | The `weekly/` folder (run result, refresh, evaluation, spending, article result, summary), kept 30 days. Always runs. |
 | Save the cache | `actions/cache/save` | Always runs, failed runs included, so the LegiScan monthly query counter is never lost. |
+| Close the failure issue | `gh issue close` | Only when every step passed: closes any open issue labeled `weekly-update-failed`, with a link to the run. |
 | Open or update the failure issue | `gh issue` | Only when a step failed: comments on the open issue labeled `weekly-update-failed`, or opens one, with the failed step, what the run did before it, and a link to the run. |
 
 Steps after a failed step do not run, so nothing is imported once the
 evaluation gate fails, and no pull request is opened once a check fails.
+
+Requests to Congress.gov, LegiScan, and the Federal Register that fail for a
+reason that usually clears (a dropped or refused connection, HTTP 408, 429, or
+5xx) are retried after 30 seconds, then 60, 90, and so on (three retries;
+five for Congress.gov), or after a longer `Retry-After` the server asks for, up
+to 10 minutes. Once two Congress.gov requests in a row have failed after their
+retries, later ones are not retried until one succeeds, so an outage costs
+minutes, not hours.
 
 Secrets: `CLAUDE_CODE_OAUTH_TOKEN` (the repository owner's Claude subscription
 token, from `claude setup-token`), `ANTHROPIC_API_KEY` (the fallback when that

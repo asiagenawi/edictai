@@ -444,6 +444,30 @@ def test_client_gives_up_after_retries(tmp_path):
         client.get("/bill/119", {}, max_age=None)
 
 
+def test_client_fails_fast_during_an_outage_and_recovers(tmp_path):
+    up = [False]
+    calls = []
+
+    def outage(url, params, headers):
+        calls.append(url)
+        if not up[0]:
+            raise HTTPError("request to x failed: refused", retryable=True)
+        return b'{"bills": [], "pagination": {"count": 0}}'
+
+    client = congress_client(tmp_path, outage, sleep=lambda s: None, retries=3)
+    for path in ("/bill/119/hr/1", "/bill/119/hr/2"):
+        with pytest.raises(CongressError):
+            client.get(path, {}, max_age=None)
+    assert len(calls) == 8  # two requests, each tried four times
+    with pytest.raises(CongressError):
+        client.get("/bill/119/hr/3", {}, max_age=None)
+    assert len(calls) == 9  # no retries once two in a row have failed
+
+    up[0] = True
+    client.get("/bill/119/hr/4", {}, max_age=None)
+    assert client.failures_in_a_row == 0
+
+
 def test_client_does_not_retry_client_errors(tmp_path):
     calls = []
 

@@ -300,41 +300,44 @@ def fetch_texts(
             progress=progress,
         )
 
-    for key, bill in bills:
-        texts = bill.get("texts") or []
-        text_info = latest_text(texts)
-        try:
-            if text_info is None:
-                result.no_text.append(key)
-                store.store(
-                    key,
-                    {
-                        "doc_id": 0 - int(bill.get("bill_id") or 0),
-                        "bill_id": bill.get("bill_id"),
-                        "key": key,
-                        "status": UNAVAILABLE,
-                        "reason": "LegiScan lists no text for this bill",
-                    },
-                    None,
-                )
-                continue
-            got = doc(key, bill, text_info)
-            if got is None:
-                continue
-            (result.fetched if got.queried else result.cached).append(key)
-            if got.decoded:
-                store.store(key, got.meta, got.text)
-            else:
-                store.by_key()[key] = int(got.meta["doc_id"])
-            if got.meta.get("status") != OK:
-                result.unavailable.append((key, str(got.meta.get("reason"))))
-            if version != "latest":
-                _fetch_earlier(store, key, bill, int(text_info["doc_id"]), version, doc, result)
-        except _OutOfBudget:
-            result.skipped_budget.append(key)
-        except _LimitReached:
-            break
-    store.save_index()
+    # Saved even when the loop ends early, so texts already fetched are kept.
+    try:
+        for key, bill in bills:
+            texts = bill.get("texts") or []
+            text_info = latest_text(texts)
+            try:
+                if text_info is None:
+                    result.no_text.append(key)
+                    store.store(
+                        key,
+                        {
+                            "doc_id": 0 - int(bill.get("bill_id") or 0),
+                            "bill_id": bill.get("bill_id"),
+                            "key": key,
+                            "status": UNAVAILABLE,
+                            "reason": "LegiScan lists no text for this bill",
+                        },
+                        None,
+                    )
+                    continue
+                got = doc(key, bill, text_info)
+                if got is None:
+                    continue
+                (result.fetched if got.queried else result.cached).append(key)
+                if got.decoded:
+                    store.store(key, got.meta, got.text)
+                else:
+                    store.by_key()[key] = int(got.meta["doc_id"])
+                if got.meta.get("status") != OK:
+                    result.unavailable.append((key, str(got.meta.get("reason"))))
+                if version != "latest":
+                    _fetch_earlier(store, key, bill, int(text_info["doc_id"]), version, doc, result)
+            except _OutOfBudget:
+                result.skipped_budget.append(key)
+            except _LimitReached:
+                break
+    finally:
+        store.save_index()
     result.month_total = client.usage.used()
     result.queries = result.month_total - before
     return result

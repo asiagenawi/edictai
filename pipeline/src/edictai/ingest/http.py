@@ -35,10 +35,32 @@ class HTTPError(Exception):
     says whether trying again later could succeed.
     """
 
-    def __init__(self, message: str, *, status: int | None = None, retryable: bool = False):
+    def __init__(
+        self,
+        message: str,
+        *,
+        status: int | None = None,
+        retryable: bool = False,
+        retry_after: float | None = None,
+    ):
         super().__init__(message)
         self.status = status
         self.retryable = retryable
+        # Seconds the server asked us to wait (a Retry-After header), when it said.
+        self.retry_after = retry_after
+
+
+# The longest wait a Retry-After header may impose before a retry.
+MAX_RETRY_AFTER = 600.0
+
+
+def retry_after(value: str | None) -> float | None:
+    """A Retry-After header given in seconds; None for a missing or HTTP-date value."""
+    try:
+        seconds = float(value) if value is not None else None
+    except ValueError:
+        return None
+    return seconds if seconds is not None and seconds >= 0 else None
 
 
 def redact(url: str) -> str:
@@ -59,6 +81,7 @@ def urllib_transport(timeout: float = 120.0) -> Transport:
                 f"HTTP {exc.code} from {redact(url)}",
                 status=exc.code,
                 retryable=exc.code in RETRYABLE_STATUSES,
+                retry_after=retry_after(exc.headers.get("Retry-After") if exc.headers else None),
             ) from None
         except http.client.HTTPException as exc:
             # A body cut off partway (IncompleteRead) or a garbled status line; neither
@@ -106,7 +129,8 @@ def retrying(
     backoff: float = 30.0,
 ) -> T:
     """`call()`, tried again after `backoff`, 2 x `backoff`, ... seconds while it raises a
-    retryable `HTTPError`; the last error is raised once `retries` are used up."""
+    retryable `HTTPError`; the last error is raised once `retries` are used up. A longer
+    wait the server asks for (Retry-After, up to `MAX_RETRY_AFTER`) is honoured."""
     attempt = 0
     while True:
         try:
@@ -115,4 +139,7 @@ def retrying(
             if attempt >= retries or not exc.retryable:
                 raise
             attempt += 1
-            sleep(backoff * attempt)
+            wait = backoff * attempt
+            if exc.retry_after is not None:
+                wait = max(wait, min(exc.retry_after, MAX_RETRY_AFTER))
+            sleep(wait)
