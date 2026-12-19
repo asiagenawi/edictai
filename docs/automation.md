@@ -2,7 +2,8 @@
 
 `.github/workflows/weekly.yml` runs every Monday at 09:43 UTC and on demand
 (Actions → Weekly update → Run workflow, with an optional dollar cap). One run
-at a time; a run that starts while another is going waits for it.
+at a time, shared with the watched-pages workflow (`watch.yml`), since both merge
+changes under `data/`: a run that starts while either is going waits for it.
 
 It finds new candidate bills and federal documents, classifies them with
 Claude (see [Backend](#backend)), appends new actions to bills already recorded, writes one
