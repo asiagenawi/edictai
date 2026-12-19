@@ -340,10 +340,18 @@ def fetch_missing_texts(
     env: Mapping[str, str],
     *,
     log: Callable[[str], None],
+    recheck: Iterable[str] = (),
 ) -> TextsResult:
-    """Fetch the text of bills that have none stored, within the request budgets."""
+    """Fetch the text of bills that have none stored, within the request budgets. Keys
+    in `recheck` are looked up again when their stored text is marked unavailable."""
     store = TextStore(cp.texts)
-    need = [k for k in keys if store.for_key(k)[0] is None and k in candidates]
+    recheck = set(recheck)
+    need = [
+        k
+        for k in keys
+        if k in candidates
+        and (store.for_key(k)[0] is None or (k in recheck and store.for_key(k)[1] is None))
+    ]
     result = TextsResult(requested=len(need))
     if not need:
         return result
@@ -414,6 +422,7 @@ class WorkdirResult:
     triage: StageResult = field(default_factory=lambda: StageResult("triage"))
     full: StageResult = field(default_factory=lambda: StageResult("full"))
     texts: TextsResult = field(default_factory=TextsResult)
+    second_look: SecondLook = field(default_factory=lambda: SecondLook())
     batched: dict[str, int] = field(default_factory=dict)
     # title and url of every judged or dropped item, for the summary
     info: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -448,6 +457,7 @@ class WorkdirResult:
             "batched": self.batched,
             "triage": self.triage.as_dict(),
             "texts": self.texts.as_dict(),
+            "second_look": self.second_look.as_dict(),
             "full": self.full.as_dict(),
             "full_outputs": [str(p) for p in self.full.outputs],
             "import_files": [str(p) for p in self.import_files],
@@ -505,6 +515,84 @@ def full_keys(cp: ClassifyPaths, candidates: Mapping[str, Mapping[str, Any]]) ->
     return out
 
 
+# -- a second look at bills ruled out without their text ------------------------------
+
+# A new bill often has no text yet (Congress.gov publishes it weeks after introduction),
+# and the full stage then decides from the title and summary. A bill ruled out that way
+# is looked at again: its text is checked on later runs and, once there is some, the
+# bill is judged again with it. Checks stop after SECOND_LOOK_DAYS.
+SECOND_LOOK_DAYS = 180
+SECOND_LOOK_PER_RUN = 100
+
+
+@dataclass
+class SecondLook:
+    # bills ruled out without their text, still waiting for it
+    waiting: int = 0
+    checked: list[str] = field(default_factory=list)
+    # text arrived: sent to the full stage again
+    rejudged: list[str] = field(default_factory=list)
+    # no text after SECOND_LOOK_DAYS: no longer checked
+    expired: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, Any]:
+        return self.__dict__.copy()
+
+
+def latest_full_judgments(cp: ClassifyPaths) -> dict[str, dict[str, Any]]:
+    """The latest full-stage judgment of each key (a later output replaces an earlier)."""
+    out: dict[str, dict[str, Any]] = {}
+    for path in sorted(cp.out_dir("full").glob("*.jsonl")):
+        try:
+            rows = read_jsonl(path)
+        except ValueError:
+            continue
+        for row in rows:
+            if isinstance(row.get("key"), str):
+                out[row["key"]] = row
+    return out
+
+
+def second_look_keys(
+    cp: ClassifyPaths, candidates: Mapping[str, Mapping[str, Any]], today: date
+) -> tuple[list[str], dict[str, Any], list[str]]:
+    """(keys to check this run, the updated ledger, keys given up on).
+
+    A key qualifies while its latest full judgment rules it out, it has no stored text,
+    and it is still a candidate without a record. The ledger (`second-look.json`) keeps
+    the day each key was first seen and last checked; the least recently checked go
+    first, at most SECOND_LOOK_PER_RUN a run."""
+    path = _ledger_path(cp, "second-look.json")
+    ledger: dict[str, Any] = read_json(path) if path.exists() else {}
+    store = TextStore(cp.texts)
+    judged = latest_full_judgments(cp)
+    expired = []
+    for k, row in judged.items():
+        cand = candidates.get(k)
+        if row.get("in_scope") or cand is None or cand.get("existing_record"):
+            ledger.pop(k, None)
+            continue
+        entry = ledger.get(k)
+        if entry is None:
+            if store.for_key(k)[1] is not None:
+                continue  # judged with its text
+            entry = ledger[k] = {"first_seen": today.isoformat(), "checked": None}
+        if entry.get("expired"):
+            continue
+        if (today - date.fromisoformat(entry["first_seen"])).days > SECOND_LOOK_DAYS:
+            entry["expired"] = today.isoformat()
+            expired.append(k)
+    for k in [k for k in ledger if k not in judged]:
+        del ledger[k]
+    waiting = [k for k, e in ledger.items() if not e.get("expired")]
+    waiting.sort(key=lambda k: (ledger[k].get("checked") or "", k))
+    return waiting[:SECOND_LOOK_PER_RUN], ledger, expired
+
+
+def save_second_look(cp: ClassifyPaths, ledger: Mapping[str, Any]) -> None:
+    write_json(_ledger_path(cp, "second-look.json"), dict(sorted(ledger.items())))
+
+
 def run_workdir(
     cp: ClassifyPaths,
     judge: Judge,
@@ -545,12 +633,39 @@ def run_workdir(
     keys = full_keys(cp, candidates)
     if limit is not None:
         keys = keys[:limit]
-    if fetch and keys:
-        result.texts = fetch_missing_texts(cp, candidates, keys, settings, env, log=log)
+    second, ledger, expired = second_look_keys(cp, candidates, today)
+    result.second_look.expired = expired
+    if fetch and (keys or second):
+        result.texts = fetch_missing_texts(
+            cp, candidates, keys + second, settings, env, log=log, recheck=second
+        )
     prepped = prep_full(cp, candidates, batch_size=FULL_BATCH, keys=keys)
+    store = TextStore(cp.texts)
+    arrived = [k for k in second if store.for_key(k)[1] is not None]
+    for k in second:
+        ledger[k]["checked"] = today.isoformat()
+    result.second_look.checked = second
+    if arrived:
+        log(f"second look: text arrived for {len(arrived)} bill(s) ruled out without it")
+        again = prep_full(cp, candidates, batch_size=FULL_BATCH, keys=arrived, rejudge=True)
+        prepped.items += again.items
+        result.second_look.rejudged = arrived
+    save_second_look(cp, ledger)
     result.batched["full"] = prepped.items
     log(f"full: {prepped.items} new items; {len(pending_batches(cp, 'full'))} batches to judge")
     result.full = judge_pending(cp, stage_spec(cp, "full", vocab), judge, settings, today=today)
+    # A bill judged again leaves the ledger (or was dropped after failing its checks); one
+    # the spending cap left out stays, for the next run. Bills ruled out without their
+    # text in this run join it.
+    done = {r["key"] for r in result.full.judged} | {d["key"] for d in result.full.dropped}
+    ledger = read_json(_ledger_path(cp, "second-look.json"))
+    for k in arrived:
+        if k in done:
+            ledger.pop(k, None)
+    save_second_look(cp, ledger)
+    _, ledger, _ = second_look_keys(cp, candidates, today)
+    save_second_look(cp, ledger)
+    result.second_look.waiting = len([e for e in ledger.values() if not e.get("expired")])
     for stage in (result.triage, result.full):
         for key in [r["key"] for r in stage.judged] + [d["key"] for d in stage.dropped]:
             if key in candidates:

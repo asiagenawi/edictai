@@ -691,7 +691,9 @@ def test_summary_lists_added_updated_and_ruled_out(repo, tmp_path):
                      "reasons": "Insurance only.", "url": "https://example.org/hb9"},
                     {"key": key(8), "stage": "triage", "decision": "out"},
                 ],
-                "state": {"full": {"dropped": [{"key": key(7), "errors": ["quote not found"]}]}},
+                "state": {"full": {"dropped": [{"key": key(7), "errors": ["quote not found"]}]},
+                          "second_look": {"waiting": 2, "rejudged": []}},
+                "federal": {"second_look": {"waiting": 3, "rejudged": ["us-119-hr-1"]}},
                 "spend": {"spent_usd": 1.234, "cap_usd": 10, "requests": 5,
                           "model": "claude-sonnet-5-5", "effort": "medium"},
             }
@@ -730,6 +732,9 @@ def test_summary_lists_added_updated_and_ruled_out(repo, tmp_path):
     assert "[us-tx-2025-hb-9](https://example.org/hb9)" in body
     assert "in-committee to passed-chamber" in body and "$1.23 of the $10.00 cap" in body
     assert s.as_dict()["changed"] is True
+    assert s.second_look == {"waiting": 5, "rejudged": ["us-119-hr-1"]}
+    assert "Second look: 5 bill(s)" in body and "Text arrived for 1" in body
+    assert "`us-119-hr-1`" in body
 
 
 def test_check_full_on_run_outputs_uses_stored_texts(repo):
@@ -738,3 +743,67 @@ def test_check_full_on_run_outputs_uses_stored_texts(repo):
         [full_row(key(1), 1)], Vocab.load(repo.vocab), TextStore(ClassifyPaths(repo).texts)
     )
     assert report.ok, report.lines()
+
+
+# -- second look -------------------------------------------------------------------------
+
+
+def ruled_out_until_text(k, attempt):
+    if attempt == 1:
+        return {
+            "key": k,
+            "in_scope": False,
+            "confidence": "low",
+            "reasons": "Text unavailable; decided from the title only.",
+        }
+    return full_row(k, attempt)
+
+
+def test_bill_ruled_out_without_text_is_judged_again_once_text_arrives(repo):
+    from edictai.classify.run import SECOND_LOOK_DAYS
+
+    write_candidates(repo, [candidate(1), candidate(2)])
+    store_texts(repo, [2])  # bill 2 is judged with its text; bill 1 without
+    client = FakeClient(full=ruled_out_until_text)
+    j, s = judge(client)
+    cp = ClassifyPaths(repo)
+
+    first = run_workdir(cp, j, s, today=TODAY, env={}, fetch=False)
+    assert {r["key"]: r["in_scope"] for r in first.full.judged} == {key(1): False, key(2): False}
+    ledger = read_json(cp.root / "second-look.json")
+    assert list(ledger) == [key(1)]  # bill 2 had its text: no second look
+
+    # Still no text: checked, not sent again.
+    later = date(2026, 10, 24)
+    waiting = run_workdir(cp, j, s, today=later, env={}, fetch=False)
+    assert waiting.second_look.checked == [key(1)] and waiting.second_look.rejudged == []
+    assert waiting.full.judged == []
+    assert read_json(cp.root / "second-look.json")[key(1)]["checked"] == later.isoformat()
+
+    # The text arrives, but the spending cap leaves nothing to judge it with: it stays on
+    # the ledger for the next run.
+    store_texts(repo, [1])
+    j.budget = Budget(0)
+    capped = run_workdir(cp, j, s, today=date(2026, 10, 30), env={}, fetch=False)
+    assert capped.full.judged == [] and key(1) in read_json(cp.root / "second-look.json")
+    j.budget = Budget(100)
+
+    # Judged again with its text, and the new judgment is the one imported.
+    again = run_workdir(cp, j, s, today=date(2026, 10, 31), env={}, fetch=False)
+    assert again.second_look.rejudged == [key(1)]
+    assert [(r["key"], r["in_scope"]) for r in again.full.judged] == [(key(1), True)]
+    assert key(1) not in read_json(cp.root / "second-look.json")
+    assert again.as_dict()["second_look"]["rejudged"] == [key(1)]
+
+    # Nothing more to do.
+    calls = client.calls
+    quiet = run_workdir(cp, j, s, today=date(2026, 11, 7), env={}, fetch=False)
+    assert client.calls == calls and quiet.second_look.checked == []
+
+    # A bill still without text after SECOND_LOOK_DAYS is no longer checked.
+    write_candidates(repo, [candidate(1), candidate(2), candidate(3)], "2026-11-14.jsonl")
+    run_workdir(cp, j, s, today=date(2026, 11, 14), env={}, fetch=False)
+    assert key(3) in read_json(cp.root / "second-look.json")
+    late = date(2026, 11, 14).toordinal() + SECOND_LOOK_DAYS + 1
+    gone = run_workdir(cp, j, s, today=date.fromordinal(late), env={}, fetch=False)
+    assert gone.second_look.expired == [key(3)] and gone.second_look.checked == []

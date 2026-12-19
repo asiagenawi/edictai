@@ -175,6 +175,21 @@ batches them again.
 
 Re-running is safe: candidates already judged or batched are not sent again.
 
+### Second look
+
+A new bill often has no text yet: Congress.gov publishes a bill's text weeks
+after it is introduced. The full stage then decides from the title and summary,
+and most such bills are ruled out with low confidence. A bill whose latest full
+judgment rules it out while no text is stored goes on `second-look.json`, with
+the day it was first seen. Each run checks the text of up to 100 of them, least
+recently checked first, within the same request budgets as other texts (the
+check costs one Congress.gov request, and nothing for LegiScan bills, whose
+texts come with the datasets). A bill whose text has arrived is batched
+for the full stage again, and its new judgment replaces the old one, so it is
+imported if it is now in scope. A bill still without text after 180 days is no
+longer checked. The weekly summary says how many bills are waiting and which
+were judged again.
+
 ### Baseline
 
 `baseline.json` lists candidate keys the run never classifies.
