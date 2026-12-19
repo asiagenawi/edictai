@@ -23,8 +23,13 @@ permissions:
   pull-requests: write
   issues: write
 
+# Shared with the watch workflow: both merge changes under data/ into master, and
+# GitHub starts scheduled runs hours late, so without this the two can run at once
+# and the second merge conflicts. One run at a time means each starts from the
+# other's merged result. (GitHub keeps one waiting run per group: a run queued while
+# another waits replaces it, which only a second manual start in a row could cause.)
 concurrency:
-  group: weekly
+  group: data-updates
   cancel-in-progress: false
 
 jobs:
