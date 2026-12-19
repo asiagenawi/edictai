@@ -68,6 +68,9 @@ class Summary:
     failed_step: str | None = None
     # `articles write --result`; None when the run had no article step
     article: dict[str, Any] | None = None
+    # bills ruled out without their text: how many wait for it, and which got it and were
+    # judged again this run (`classify run`, second look)
+    second_look: dict[str, Any] = field(default_factory=dict)
 
     @property
     def article_written(self) -> bool:
@@ -92,6 +95,7 @@ class Summary:
             "spend": self.spend,
             "eval": self.eval,
             "article": self.article,
+            "second_look": self.second_look,
         }
 
 
@@ -166,6 +170,13 @@ def build_summary(
             )
         else:
             s.other_changes.append(rel)
+    waiting, rejudged = 0, []
+    for workdir in ("state", "federal"):
+        look = (run_data.get(workdir) or {}).get("second_look") or {}
+        waiting += int(look.get("waiting") or 0)
+        rejudged += list(look.get("rejudged") or [])
+    if waiting or rejudged:
+        s.second_look = {"waiting": waiting, "rejudged": rejudged}
     for j in judged.values():
         if j.get("stage") == "full" and j.get("in_scope") is False:
             s.ruled_out.append(
@@ -262,6 +273,19 @@ def markdown(s: Summary) -> str:
         f"Ruled out at triage: {s.triaged_out}."
     )
     out.append("")
+    if s.second_look:
+        rejudged = s.second_look.get("rejudged") or []
+        line = (
+            f"Second look: {s.second_look.get('waiting', 0)} bill(s) ruled out before their "
+            "text was published are checked again each week."
+        )
+        if rejudged:
+            line += (
+                f" Text arrived for {len(rejudged)}, judged again with it: "
+                + ", ".join(f"`{k}`" for k in rejudged)
+                + "."
+            )
+        out += [line, ""]
     if s.added:
         out += [
             "### Added",
