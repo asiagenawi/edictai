@@ -1,0 +1,59 @@
+id: us-nj-2026-2027-sjr-167
+jurisdiction: us-nj
+session: 2026-2027
+identifier: SJR 167
+title: Urges Google to allow school districts to disable artificial intelligence in educational technology
+  products without loss of access to other products.
+classification: joint-resolution
+education_levels:
+  - k12
+topics:
+  - instructional-use
+  - procurement
+summary: Urges Google to provide Google Search to school districts without Gemini integration. Urges Google
+  and other technology companies to let school districts disable AI features in educational technology
+  products without losing access to other products.
+provisions:
+  - type: limits-ai-instructional-use
+    description: Urges technology companies to let school districts disable AI features in all educational
+      technology products without losing access to other products.
+    citation:
+      source_url: https://pub.njleg.gov/Bills/2026/SJR/167_I1.HTM
+      locator: Resolved clause 2
+      quote: The State of New Jersey urges Google and other technology companies to allow school districts
+        to disable artificial intelligence features in all educational technology products without loss
+        of access to other products.
+sponsors:
+  - name: Vin Gopal
+    primary: true
+    party: D
+    chamber: upper
+actions:
+  - date: "2026-12-10"
+    description: Introduced in the Senate, Referred to Senate Education Committee
+    actor: upper
+    classification:
+      - introduction
+      - referral-committee
+versions:
+  - note: Introduced
+    date: "2026-12-11"
+    url: https://pub.njleg.gov/Bills/2026/SJR/167_I1.HTM
+    media_type: text/html
+external_ids:
+  legiscan_bill_id: 2166524
+sources:
+  - url: https://www.njleg.state.nj.us/bill-search/2026/SJR167
+    title: SJR 167 bill page
+    kind: official
+    accessed: "2026-12-19"
+  - url: https://pub.njleg.gov/Bills/2026/SJR/167_I1.HTM
+    title: SJR 167 text (Introduced)
+    kind: official
+    accessed: "2026-12-19"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-19"
+  method: legiscan-text+classifier
+  notes: Actions, sponsors, and versions from the LegiScan API (https://legiscan.com), CC BY 4.0; scope,
+    codes, summary, and provisions by the classifier from the bill text.
