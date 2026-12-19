@@ -107,13 +107,14 @@ jobs:
         if: steps.apply.outputs.changed == 'true'
         run: uv run --no-sync edictai validate --strict --format github
 
-      - name: Pipeline tests
-        if: steps.apply.outputs.changed == 'true'
-        run: uv run --no-sync pytest
-
       - name: Build
         if: steps.apply.outputs.changed == 'true'
         run: uv run --no-sync edictai build --no-parquet
+
+      # After the build, so the tests that check the built database run on these records.
+      - name: Pipeline tests
+        if: steps.apply.outputs.changed == 'true'
+        run: uv run --no-sync pytest
 
       - name: API tests
         if: steps.apply.outputs.changed == 'true'

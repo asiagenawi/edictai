@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
-from edictai.ingest.http import RateLimiter
+from edictai.ingest.http import HTTPError, RateLimiter
 from edictai.ingest.legiscan import (
     LegiScanClient,
     LegiScanError,
@@ -268,3 +268,27 @@ def test_get_bill_refetches_only_on_new_change_hash(tmp_path):
     assert [p["op"] for p in api.calls] == ["getBill"]
     c.get_bill(5, "other", now=now + timedelta(hours=4))
     assert len(api.calls) == 2
+
+
+def test_network_failure_is_retried_then_reported_as_legiscan_error(tmp_path):
+    api = FakeAPI(DATASETS)
+    calls = []
+
+    def flaky(url, params, headers):
+        calls.append(params["op"])
+        if len(calls) == 1:
+            raise HTTPError("request to x failed: IncompleteRead", retryable=True)
+        return api(url, params, headers)
+
+    clock = FakeClock()
+    c = client(tmp_path, flaky, clock=clock)
+    assert c.call("getDatasetList")["status"] == "OK"
+    assert len(calls) == 2 and 30.0 in clock.slept
+
+    def down(url, params, headers):
+        raise HTTPError(f"HTTP 503 from x?key={params['key']}", status=503, retryable=True)
+
+    c = client(tmp_path / "b", down)
+    with pytest.raises(LegiScanError, match="getDatasetList: HTTP 503") as exc:
+        c.call("getDatasetList")
+    assert KEY not in str(exc.value)

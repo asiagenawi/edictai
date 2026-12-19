@@ -464,3 +464,17 @@ def test_main_with_skip_link_target_id_is_kept():
     )
     ex = extract_html(html, "https://x.gov/")
     assert "Guidance for schools" in ex.text and "Skip" not in ex.text
+
+
+def test_transport_turns_a_cut_off_body_into_an_oserror(monkeypatch):
+    # Callers handle OSError; an IncompleteRead used to crash the whole watch run.
+    import http.client
+
+    from edictai.watch import fetch
+
+    def cut_off(*args, **kwargs):
+        raise http.client.IncompleteRead(b"x" * 10, 100)
+
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", cut_off)
+    with pytest.raises(OSError, match="IncompleteRead"):
+        fetch.urllib_transport()("https://example.org/", {}, 5.0)

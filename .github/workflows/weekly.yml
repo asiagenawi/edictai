@@ -158,13 +158,14 @@ jobs:
         id: validate
         run: uv run --no-sync edictai validate --strict --format github
 
-      - name: Pipeline tests
-        id: pipeline_tests
-        run: uv run --no-sync pytest
-
       - name: Build
         id: build
         run: uv run --no-sync edictai build --no-parquet
+
+      # After the build, so the tests that check the built database run on this week's data.
+      - name: Pipeline tests
+        id: pipeline_tests
+        run: uv run --no-sync pytest
 
       # After the build, so the API's tests of the built database run on this week's data.
       - name: API tests
@@ -258,6 +259,18 @@ jobs:
             .cache/texts
             .cache/articles
           key: weekly-cache-${{ github.run_id }}
+
+      # A run that succeeds closes the failure issue, so an open one always means the
+      # latest run failed.
+      - name: Close the failure issue
+        if: success() && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for num in $(gh issue list --label weekly-update-failed --state open --json number --jq '.[].number'); do
+            gh issue close "$num" --comment "The weekly update succeeded again: $RUN_URL"
+          done
 
       # One open issue collects failures; each failed run adds a comment.
       - name: Open or update the failure issue

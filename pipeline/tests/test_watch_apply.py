@@ -320,3 +320,16 @@ def test_shipped_settings_load():
     s = load_apply_settings(Paths(REPO))
     assert s.model == "claude-opus-5-5"
     json.dumps(s.__dict__)
+
+
+def test_new_document_of_a_national_body_is_filed_under_us():
+    # 2026-12-08: an accreditor (no jurisdiction) got '-accjc-...' and failed validation.
+    from edictai.watch.apply import _jurisdiction, _slug
+
+    assert _jurisdiction({"id": "crac"}) == "us"
+    assert _jurisdiction({"id": "x", "jurisdiction": ""}) == "us"
+    assert _jurisdiction({"jurisdiction": "us-tx"}) == "us-tx"
+    j = _jurisdiction({"id": "crac"})
+    assert f"{j}-{_slug('accjc-ai-transfer-credit-evaluation-tool', j)}" == (
+        "us-accjc-ai-transfer-credit-evaluation-tool"
+    )

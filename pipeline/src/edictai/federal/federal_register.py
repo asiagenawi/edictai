@@ -15,7 +15,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from ..ingest.http import HTTPError, RateLimiter, Transport, urllib_transport
+from ..ingest.http import HTTPError, RateLimiter, Transport, retrying, urllib_transport
 from .cache import JsonCache, cache_key
 
 API_URL = "https://www.federalregister.gov/api/v1/documents.json"
@@ -106,10 +106,14 @@ class FederalRegisterClient:
         transport: Transport | None = None,
         limiter: RateLimiter | None = None,
         now: Callable[[], datetime] | None = None,
+        sleep: Callable[[float], None] | None = None,
+        retries: int = 3,
     ):
         self.cache = JsonCache(cache_dir, now=now or (lambda: datetime.now(UTC)))
         self.transport = transport or urllib_transport()
         self.limiter = limiter or RateLimiter(MIN_INTERVAL)
+        self._sleep = sleep or self.limiter.sleep
+        self.retries = retries
         self.queries = 0
         self.cache_hits = 0
 
@@ -119,13 +123,17 @@ class FederalRegisterClient:
         if cached is not None:
             self.cache_hits += 1
             return cached
-        self.limiter.wait()
-        self.queries += 1
         # The API repeats keys (fields[], conditions[type][]), so the query string is
         # built here and passed whole rather than as a mapping.
         url = f"{API_URL}?{urllib.parse.urlencode(params)}"
+
+        def attempt() -> bytes:
+            self.limiter.wait()
+            self.queries += 1
+            return self.transport(url, {}, {})
+
         try:
-            body = self.transport(url, {}, {})
+            body = retrying(attempt, retries=self.retries, sleep=self._sleep)
         except HTTPError as exc:
             raise FederalRegisterError(str(exc)) from None
         try:

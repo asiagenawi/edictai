@@ -299,6 +299,11 @@ def test_checks_pass_on_the_published_articles():
     content = REPO / "site" / "src" / "content" / "articles"
     if not db.exists() or not any(content.glob("**/*.yaml")):
         pytest.skip("needs a build of the repository's data")
+    # A build older than the records (say, after a pull) would report citations to
+    # records it lacks; that says the build is stale, not that an article is wrong.
+    built = db.stat().st_mtime
+    if any(f.stat().st_mtime > built for f in (REPO / "data").rglob("*.yaml")):
+        pytest.skip("build/edictai.db is older than data/: run `make build`")
     ds = load_dataset(db)
     for a in load_articles(content):
         data = load_yaml(a.path)

@@ -29,7 +29,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from ..ingest.http import HTTPError, RateLimiter, Transport, urllib_transport
+from ..ingest.http import HTTPError, RateLimiter, Transport, retrying, urllib_transport
 from .actions import normalize_action
 from .cache import JsonCache, cache_key
 
@@ -38,7 +38,7 @@ API_URL = "https://api.congress.gov/v3"
 MIN_INTERVAL = 0.75
 PAGE_SIZE = 250
 LIST_MAX_AGE = timedelta(hours=20)
-RETRY_STATUSES = ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504")
+FAIL_FAST = 2
 
 # Congress.gov bill type -> (citation prefix, congress.gov URL segment, classification)
 BILL_TYPES: dict[str, tuple[str, str, str]] = {
@@ -91,7 +91,8 @@ class CongressClient:
         limiter: RateLimiter | None = None,
         now: Callable[[], datetime] | None = None,
         sleep: Callable[[float], None] | None = None,
-        retries: int = 3,
+        # Five retries ride out about 7.5 minutes of trouble (30s, 60s, ... 150s).
+        retries: int = 5,
     ):
         if not api_key:
             raise CongressError("CONGRESS_API_KEY is not set")
@@ -102,6 +103,10 @@ class CongressClient:
         self.now = now or (lambda: datetime.now(UTC))
         self._sleep = sleep or self.limiter.sleep
         self.retries = retries
+        # Requests in a row that failed even after their retries. During an outage the
+        # per-bill requests would each wait out every retry; past FAIL_FAST of them,
+        # requests fail at once until one succeeds.
+        self.failures_in_a_row = 0
         self.queries = 0
         self.cache_hits = 0
 
@@ -112,20 +117,19 @@ class CongressClient:
 
     def _fetch(self, path: str, params: Mapping[str, Any]) -> dict[str, Any]:
         query = {**{k: str(v) for k, v in params.items()}, "format": "json"}
-        attempt = 0
-        while True:
+
+        def attempt() -> bytes:
             self.limiter.wait()
             self.queries += 1
-            try:
-                body = self.transport(f"{API_URL}{path}", {**query, "api_key": self._key}, {})
-                break
-            except HTTPError as exc:
-                message = str(exc).replace(self._key, "***")
-                if attempt < self.retries and message.startswith(RETRY_STATUSES):
-                    attempt += 1
-                    self._sleep(30.0 * attempt)
-                    continue
-                raise CongressError(message) from None
+            return self.transport(f"{API_URL}{path}", {**query, "api_key": self._key}, {})
+
+        retries = self.retries if self.failures_in_a_row < FAIL_FAST else 0
+        try:
+            body = retrying(attempt, retries=retries, sleep=self._sleep)
+        except HTTPError as exc:
+            self.failures_in_a_row += 1
+            raise CongressError(str(exc).replace(self._key, "***")) from None
+        self.failures_in_a_row = 0
         try:
             data = json.loads(body)
         except (json.JSONDecodeError, UnicodeDecodeError):
