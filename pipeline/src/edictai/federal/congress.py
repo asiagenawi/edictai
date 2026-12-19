@@ -38,7 +38,6 @@ API_URL = "https://api.congress.gov/v3"
 MIN_INTERVAL = 0.75
 PAGE_SIZE = 250
 LIST_MAX_AGE = timedelta(hours=20)
-RETRY_STATUSES = ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504")
 
 # Congress.gov bill type -> (citation prefix, congress.gov URL segment, classification)
 BILL_TYPES: dict[str, tuple[str, str, str]] = {
@@ -121,7 +120,7 @@ class CongressClient:
                 break
             except HTTPError as exc:
                 message = str(exc).replace(self._key, "***")
-                if attempt < self.retries and message.startswith(RETRY_STATUSES):
+                if attempt < self.retries and exc.retryable:
                     attempt += 1
                     self._sleep(30.0 * attempt)
                     continue

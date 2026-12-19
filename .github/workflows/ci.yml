@@ -31,9 +31,6 @@ jobs:
           uv run --no-sync ruff check .
           uv run --no-sync ruff format --check .
 
-      - name: Test
-        run: uv run --no-sync pytest
-
       # --strict: every issuer must have an organization record, so a record
       # can't reference a body the dataset doesn't describe.
       - name: Validate records
@@ -44,6 +41,11 @@ jobs:
 
       - name: Build
         run: uv run --no-sync edictai build --parquet
+
+      # After the build: some tests (the published articles' citations) check the
+      # built database and skip without it.
+      - name: Test
+        run: uv run --no-sync pytest
 
       # After the build, so the API's tests of the built database run on this data.
       - name: API tests

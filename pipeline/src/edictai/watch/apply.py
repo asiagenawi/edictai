@@ -350,6 +350,15 @@ def updated_record(
     return out
 
 
+def _jurisdiction(org: Mapping[str, Any]) -> str:
+    """The jurisdiction a new document of `org` is filed under.
+
+    National bodies with no jurisdiction of their own (the accreditors) file
+    their documents under 'us', as the records already in data/documents/us do.
+    """
+    return org.get("jurisdiction") or "us"
+
+
 def _slug(value: str, jurisdiction: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
     return slug.removeprefix(f"{jurisdiction}-")
@@ -364,7 +373,7 @@ def new_record(
     model: str,
 ) -> dict[str, Any]:
     org = page.org.data
-    jurisdiction = org.get("jurisdiction", "")
+    jurisdiction = _jurisdiction(org)
     source_url = (_find(texts, doc["source_url"]) or (doc["source_url"], ""))[0]
     record: dict[str, Any] = {
         "id": f"{jurisdiction}-{_slug(doc['slug'], jurisdiction)}",
@@ -576,7 +585,7 @@ def apply_changes(
         if pr.verdict != "update":
             continue
         allowed_ids = {r.id for r in allowed}
-        jurisdiction = page.org.data.get("jurisdiction", "")
+        jurisdiction = _jurisdiction(page.org.data)
         new_ids = {}
         for doc in data.get("new_documents") or []:
             new_ids[doc.get("slug", "")] = (

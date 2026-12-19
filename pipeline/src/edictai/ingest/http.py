@@ -7,11 +7,15 @@ API keys travel in them.
 
 from __future__ import annotations
 
+import http.client
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable, Mapping
+from typing import TypeVar
+
+T = TypeVar("T")
 
 USER_AGENT = "edictai-pipeline/0.1 (+https://github.com/asiagenawi/edictai)"
 
@@ -19,8 +23,22 @@ USER_AGENT = "edictai-pipeline/0.1 (+https://github.com/asiagenawi/edictai)"
 Transport = Callable[[str, Mapping[str, str], Mapping[str, str]], bytes]
 
 
+# Statuses that usually clear on their own: rate limits and server-side trouble.
+RETRYABLE_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
+
+
 class HTTPError(Exception):
-    """A failed request, described without its query string."""
+    """A failed request, described without its query string.
+
+    `status` is the HTTP status, or None when no response arrived (a refused,
+    reset, or timed-out connection, or a body cut off partway). `retryable`
+    says whether trying again later could succeed.
+    """
+
+    def __init__(self, message: str, *, status: int | None = None, retryable: bool = False):
+        super().__init__(message)
+        self.status = status
+        self.retryable = retryable
 
 
 def redact(url: str) -> str:
@@ -37,10 +55,22 @@ def urllib_transport(timeout: float = 120.0) -> Transport:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
-            raise HTTPError(f"HTTP {exc.code} from {redact(url)}") from None
+            raise HTTPError(
+                f"HTTP {exc.code} from {redact(url)}",
+                status=exc.code,
+                retryable=exc.code in RETRYABLE_STATUSES,
+            ) from None
+        except http.client.HTTPException as exc:
+            # A body cut off partway (IncompleteRead) or a garbled status line; neither
+            # is an OSError. Only the type is reported: some of these messages quote
+            # the URL, and with it the query string and any API key.
+            reason = type(exc).__name__
+            if isinstance(exc, http.client.IncompleteRead):
+                reason += f" ({len(exc.partial)} bytes read, {exc.expected} more expected)"
+            raise HTTPError(f"request to {redact(url)} failed: {reason}", retryable=True) from None
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             reason = getattr(exc, "reason", exc)
-            raise HTTPError(f"request to {redact(url)} failed: {reason}") from None
+            raise HTTPError(f"request to {redact(url)} failed: {reason}", retryable=True) from None
 
     return get
 
@@ -66,3 +96,23 @@ class RateLimiter:
             if remaining > 0:
                 self.sleep(remaining)
         self._last = self.clock()
+
+
+def retrying(
+    call: Callable[[], T],
+    *,
+    retries: int = 3,
+    sleep: Callable[[float], None] = time.sleep,
+    backoff: float = 30.0,
+) -> T:
+    """`call()`, tried again after `backoff`, 2 x `backoff`, ... seconds while it raises a
+    retryable `HTTPError`; the last error is raised once `retries` are used up."""
+    attempt = 0
+    while True:
+        try:
+            return call()
+        except HTTPError as exc:
+            if attempt >= retries or not exc.retryable:
+                raise
+            attempt += 1
+            sleep(backoff * attempt)

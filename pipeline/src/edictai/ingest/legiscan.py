@@ -28,7 +28,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from .http import RateLimiter, Transport, urllib_transport
+from .http import HTTPError, RateLimiter, Transport, retrying, urllib_transport
 from .session_ids import assign_identifiers
 
 API_URL = "https://api.legiscan.com/"
@@ -111,6 +111,8 @@ class LegiScanClient:
         transport: Transport | None = None,
         limiter: RateLimiter | None = None,
         usage: Usage | None = None,
+        sleep: Callable[[float], None] | None = None,
+        retries: int = 3,
     ):
         if not api_key:
             raise LegiScanError("LEGISCAN_API_KEY is not set")
@@ -119,16 +121,26 @@ class LegiScanClient:
         self.transport = transport or urllib_transport()
         self.limiter = limiter or RateLimiter(MIN_INTERVAL)
         self.usage = usage or Usage(cache_dir / "usage.json")
+        self._sleep = sleep or self.limiter.sleep
+        self.retries = retries
 
     def __repr__(self) -> str:  # keep the key out of tracebacks and logs
         return f"LegiScanClient(cache_dir={str(self.cache_dir)!r})"
 
     def call(self, op: str, **params: str | int) -> dict[str, Any]:
         """Send one query and return the parsed body; raises on status ERROR."""
-        self.usage.reserve(op)
-        self.limiter.wait()
         query = {"key": self._key, "op": op, **{k: str(v) for k, v in params.items()}}
-        body = self.transport(API_URL, query, {})
+
+        def attempt() -> bytes:
+            # Every attempt counts against the monthly allowance, failed ones included.
+            self.usage.reserve(op)
+            self.limiter.wait()
+            return self.transport(API_URL, query, {})
+
+        try:
+            body = retrying(attempt, retries=self.retries, sleep=self._sleep)
+        except HTTPError as exc:
+            raise LegiScanError(f"{op}: {exc}".replace(self._key, "***")) from None
         try:
             data = json.loads(body)
         except (ValueError, UnicodeDecodeError):

@@ -158,13 +158,14 @@ jobs:
         id: validate
         run: uv run --no-sync edictai validate --strict --format github
 
-      - name: Pipeline tests
-        id: pipeline_tests
-        run: uv run --no-sync pytest
-
       - name: Build
         id: build
         run: uv run --no-sync edictai build --no-parquet
+
+      # After the build, so the tests that check the built database run on this week's data.
+      - name: Pipeline tests
+        id: pipeline_tests
+        run: uv run --no-sync pytest
 
       # After the build, so the API's tests of the built database run on this week's data.
       - name: API tests

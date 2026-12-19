@@ -411,12 +411,50 @@ def test_client_retries_rate_limit(tmp_path):
     def flaky(url, params, headers):
         calls.append(url)
         if len(calls) == 1:
-            raise HTTPError("HTTP 429 from x")
+            raise HTTPError("HTTP 429 from x", status=429, retryable=True)
         return b'{"bills": [], "pagination": {"count": 0}}'
 
     client = congress_client(tmp_path, flaky, sleep=slept.append)
     assert client.get("/bill/119", {}, max_age=None) == {"bills": [], "pagination": {"count": 0}}
     assert len(calls) == 2 and slept == [30.0]
+
+
+def test_client_retries_dropped_connection(tmp_path):
+    # The 2026-12-15 weekly run died on a body cut off partway through a listing page.
+    calls = []
+    slept = []
+
+    def flaky(url, params, headers):
+        calls.append(url)
+        if len(calls) < 3:
+            raise HTTPError("request to x failed: IncompleteRead", retryable=True)
+        return b'{"bills": [], "pagination": {"count": 0}}'
+
+    client = congress_client(tmp_path, flaky, sleep=slept.append)
+    assert client.get("/bill/119", {}, max_age=None) == {"bills": [], "pagination": {"count": 0}}
+    assert len(calls) == 3 and slept == [30.0, 60.0]
+
+
+def test_client_gives_up_after_retries(tmp_path):
+    def down(url, params, headers):
+        raise HTTPError("request to x failed: reset", retryable=True)
+
+    client = congress_client(tmp_path, down, sleep=lambda s: None, retries=2)
+    with pytest.raises(CongressError, match="reset"):
+        client.get("/bill/119", {}, max_age=None)
+
+
+def test_client_does_not_retry_client_errors(tmp_path):
+    calls = []
+
+    def forbidden(url, params, headers):
+        calls.append(url)
+        raise HTTPError("HTTP 403 from x", status=403)
+
+    client = congress_client(tmp_path, forbidden, sleep=lambda s: None)
+    with pytest.raises(CongressError, match="403"):
+        client.get("/bill/119", {}, max_age=None)
+    assert len(calls) == 1
 
 
 def test_api_error_body(tmp_path):

@@ -8,6 +8,7 @@ never retries around a block.
 
 from __future__ import annotations
 
+import http.client
 import time
 import urllib.error
 import urllib.parse
@@ -75,6 +76,10 @@ def urllib_transport(max_bytes: int = MAX_BYTES) -> Transport:
             except Exception:
                 body = b""
             return Response(exc.code, _lower(exc.headers), body, exc.geturl() or url)
+        except http.client.HTTPException as exc:
+            # A body cut off partway (IncompleteRead), a garbled status line, or a URL
+            # http.client refuses: none is an OSError, which is what callers handle.
+            raise OSError(f"{type(exc).__name__}: {exc}") from None
 
     return get
 
