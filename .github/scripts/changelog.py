@@ -25,16 +25,22 @@ def git(*args: str) -> str:
 
 
 def changed_since(since: str) -> tuple[Counter, Counter]:
-    added, modified = Counter(), Counter()
+    """Record files added, and files changed but not added, since `since`; each file
+    counts once however many commits touched it. Deleted files are left out."""
+    added_files: set[str] = set()
+    changed_files: set[str] = set()
     out = git("log", f"--since={since}", "--name-status", "--format=", "--", "data/")
     for row in out.splitlines():
         parts = row.split("\t")
         if len(parts) < 2 or not parts[-1].endswith(".yaml"):
             continue
-        folder = parts[-1].split("/")[1]
-        if folder not in FOLDERS:
+        file = parts[-1]
+        if file.split("/")[1] not in FOLDERS or parts[0] == "D":
             continue
-        (added if parts[0] == "A" else modified)[folder] += 1
+        (added_files if parts[0] == "A" else changed_files).add(file)
+    present = {f for f in added_files | changed_files if Path(f).exists()}
+    added = Counter(f.split("/")[1] for f in added_files & present)
+    modified = Counter(f.split("/")[1] for f in (changed_files - added_files) & present)
     return added, modified
 
 
@@ -49,7 +55,15 @@ def main(records_csv: str, changelog: str) -> None:
         print(f"{month} already has an entry.")
         return
     previous = re.search(r"^## (\d{4}-\d{2})$", text, re.MULTILINE)
-    since = f"{previous.group(1)}-01" if previous else today.replace(day=1).isoformat()
+    # With no earlier entry, cover the month just ended: the job runs on the 1st, so
+    # "since the start of this month" would always be empty.
+    first = today.replace(day=1)
+    last_month = (
+        first.replace(year=first.year - 1, month=12)
+        if first.month == 1
+        else first.replace(month=first.month - 1)
+    )
+    since = f"{previous.group(1)}-01" if previous else last_month.isoformat()
     added, modified = changed_since(since)
     lines = [f"## {month}", "", f"Records: {sum(counts.values())}"]
     lines += [f"- {kind}: {n}" for kind, n in sorted(counts.items())]
