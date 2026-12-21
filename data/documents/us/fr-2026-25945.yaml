@@ -1,0 +1,35 @@
+id: us-fr-2026-25945
+jurisdiction: us
+issuer: us-ed
+title: Notice Announcing Upward Bound Program Competition
+classification: program
+status: current
+education_levels:
+  - k12
+  - postsecondary
+topics:
+  - funding
+  - curriculum-standards
+summary: Announces the FY 2027 Upward Bound grant competition, administered by the Department of Labor
+  for the Department of Education. It lists "Advancing Artificial Intelligence in Education" among the
+  program's priorities.
+published: "2026-12-21"
+provisions:
+  - type: appropriates-funding
+    description: The grant competition's priorities include Advancing Artificial Intelligence in Education.
+    citation:
+      source_url: https://www.federalregister.gov/documents/2026/12/21/2026-25945/notice-announcing-upward-bound-program-competition
+      locator: SUPPLEMENTARY INFORMATION, [Page 84120]
+      quote: Advancing Artificial Intelligence in Education
+sources:
+  - url: https://www.federalregister.gov/documents/2026/12/21/2026-25945/notice-announcing-upward-bound-program-competition
+    title: Notice Announcing Upward Bound Program Competition (91 FR 84120), FR Doc. 2026-25945
+    publisher: Federal Register
+    kind: official
+    accessed: "2026-12-21"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-21"
+  method: federal-register-text+classifier
+  notes: Dates and identifiers from the Federal Register API; scope, codes, summary, and provisions by
+    the classifier from the document text. Status not checked against later Federal Register documents.
