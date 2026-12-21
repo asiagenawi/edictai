@@ -1,0 +1,64 @@
+# Explainer. Each [n] in the text is a note below; notes name a record by its id, and the
+# jurisdiction, identifier, title, status, quote and link are read from the data at build time.
+title: "How Education Department grant notices make AI a funding priority"
+dek: "The Education Department's December 21 notice lists AI in education among Upward Bound's FY 2027 grant priorities. Edictai records show 16 current federal documents with the same provision types, this notice included, plus related bills in Congress, none enacted."
+type: "Explainer"
+published: "2026-12-21"
+data_release: "December 2026"
+caption: "Federal grant notices, rules and bills with AI provisions, as recorded by Edictai in December 2026."
+sketch_note: "ai on the priority list"
+drawing: "capitol"
+brief:
+  - "The FY 2027 Upward Bound competition notice, published December 21, lists Advancing Artificial Intelligence in Education among the program's priorities."
+  - "Notices published in 2025 made AI an absolute priority for one postsecondary fund and an invitational priority for three other postsecondary programs."
+  - "Other department notices and rules include AI in tutoring, special education technology, rehabilitation training and research center competitions."
+  - "A November 5 proposal would rename the AI grant priority 'Super Intelligence' and is not final, and none of the related bills in Congress is enacted."
+body:
+  - p: "The Department of Education's December 21 notice opens the fiscal year 2027 Upward Bound grant competition and lists Advancing Artificial Intelligence in Education among the priorities applicants can address [1]."
+  - p: "As of December 2026, Edictai's records show 56 federal records with the same provision types as the notice. Sixteen are current federal documents, including the Upward Bound notice, and the rest are bills in Congress, none of them enacted."
+  - h: "A priority the department has proposed to rename"
+  - p: "On November 5, the department proposed changes to its supplemental grant priorities, including the priority on Advancing Artificial Intelligence in Education [2]. With limited exceptions, the proposal would use the term \"Super Intelligence\" in place of \"Artificial Intelligence\" and \"SI\" in place of \"AI\" [2]."
+  - p: "The proposal would also add priority activities. One is literacy work aligned with the Department of Labor's February 13 Artificial Intelligence Literacy Framework [3]. Another is support and training for educators on age-appropriate methods for teaching about the technology [4]. The Upward Bound notice uses the current name of the priority [1]."
+  - h: "AI as an absolute or invitational priority"
+  - p: "A November 12, 2025 notice for the Fund for the Improvement of Postsecondary Education Special Projects gives two of its seven absolute priorities to advancing the understanding and use of AI in postsecondary education [5]. The first funds integrating AI into teaching and learning, including instruction on responsible use and on detecting AI-generated misinformation [6]."
+  - p: "The second funds embedding AI and computer science in teacher preparation and professional development programs at colleges [7]. It also covers partnerships with state and local education agencies that encourage dual-enrollment courses in which high school students earn postsecondary and industry-recognized credentials in AI coursework [8]."
+  - p: "Three notices published on July 14, 2025 set an invitational priority instead. The notices for the Native American-Serving Nontribal Institutions Program, the Alaska Native and Native Hawaiian-Serving Institutions Program and the Asian American and Native American Pacific Islander-Serving Institutions Program each invite projects that integrate AI tools into teaching or student support services [9] [10] [11]. The priority also covers embedding AI and computer science in teacher preparation programs [12]."
+  - h: "AI as one allowed approach in tutoring grants"
+  - p: "Some priorities name AI as one option among several. A final supplemental priority on meaningful learning opportunities, published February 12 and effective March 16, covers high-impact tutoring programs whose delivery models may include AI, alongside outcomes-based contracting, technology-enabled platforms and strategic partnerships [13]. The department had proposed the priority on September 25, 2025, aimed at tutoring during the school day in literacy and mathematics [14]."
+  - h: "Special education and rehabilitation programs"
+  - p: "A March 1, 2024 notice for Stepping-Up Technology Implementation grants sets a funding priority for evidence-based technology tools or approaches using AI to improve outcomes for students with disabilities [15]. Funded projects are expected to improve educator collaboration and professional learning on using such tools [16]."
+  - p: "A June 25, 2025 notice invites applications for a national center to help college faculty use educational technology, which the priority defines to include AI, in special education personnel and leadership preparation programs [17]."
+  - p: "Final rules for the Rehabilitation Long-Term Training program, published June 17, 2025 and effective July 17, 2025, require rehabilitation technology training to cover AI tools [18]. Funded programs must train scholars on integrating assistive technology and AI tools into vocational rehabilitation services [19]."
+  - h: "Research centers"
+  - p: "The Institute of Education Sciences has used its research center competitions for generative AI. Its FY 2024 competition, announced November 27, 2023, included a center topic on using generative AI to augment teaching and learning in classrooms [20]. Its FY 2025 notice estimated $8,000,000 to $10,000,000 in total for a center on using generative AI to improve postsecondary instruction [21]."
+  - h: "Pending and failed bills in Congress"
+  - p: "Of the bills in Edictai's records that share the notice's provision types, 26 remain in committee, one has passed a chamber and 13 did not pass."
+  - p: "H.R. 1000 is the one that has passed a chamber. It would create full-tuition scholarships for two-year cyber programs and would define cyber-relevant fields to include AI [22] [23]."
+  - p: "S. 5518 remains in committee. It would create an Artificial Intelligence Horizon Fund whose money could be transferred to the Department of Education for grants, including foundational AI literacy [24]."
+  - h: "What comes next"
+  - p: "The Upward Bound notice opens the fiscal year 2027 competition with the AI priority on its list [1]. The November 5 proposal is not yet final. If adopted, it would replace \"Artificial Intelligence\" with \"Super Intelligence\" in the department's supplemental priorities, with limited exceptions [2]."
+notes:
+  - record: us-fr-2026-25945
+  - record: us-fr-2026-22615
+  - { record: us-fr-2026-22615, provision: 1 }
+  - { record: us-fr-2026-22615, provision: 2 }
+  - record: us-fr-2025-19843
+  - { record: us-fr-2025-19843, provision: 1 }
+  - { record: us-fr-2025-19843, provision: 2 }
+  - { record: us-fr-2025-19843, provision: 3 }
+  - record: us-fr-2025-13151
+  - record: us-fr-2025-13153
+  - record: us-fr-2025-13154
+  - { record: us-fr-2025-13151, provision: 1 }
+  - record: us-fr-2026-02854
+  - record: us-fr-2025-18640
+  - record: us-fr-2024-04316
+  - { record: us-fr-2024-04316, provision: 1 }
+  - record: us-fr-2025-11612
+  - record: us-fr-2025-11117
+  - { record: us-fr-2025-11117, provision: 1 }
+  - record: us-fr-2023-26008
+  - record: us-fr-2024-30435
+  - { record: us-119-hr-1000, provision: 1 }
+  - record: us-119-hr-1000
+  - record: us-119-s-5518
