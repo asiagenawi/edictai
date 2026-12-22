@@ -1,0 +1,53 @@
+id: us-wi-dpi-ai-district-it-guidance
+jurisdiction: us-wi
+issuer: us-wi-k12-agency
+title: AI Guidance for District IT Professionals
+classification: guidance
+status: current
+education_levels:
+  - k12
+topics:
+  - procurement
+  - data-governance
+  - student-privacy
+  - institutional-operations
+  - equity-access
+summary: Wisconsin Department of Public Instruction web guidance for district technology directors, systems
+  administrators, and data privacy and security staff on AI in school technology systems. It covers infrastructure
+  readiness, privacy, data protection and cybersecurity, and how to evaluate AI tools and vendors, including
+  suggested vendor questions. It recommends cross-functional review and governance, an inventory of approved
+  AI tools, and ongoing monitoring and reassessment.
+updated: 2026-12
+provisions:
+  - type: procurement-standards
+    description: Recommends a consistent, cross-functional review process before purchasing, enabling,
+      or expanding AI tools. It applies to standalone products and to AI features added to existing services,
+      and lists evaluation areas and questions for vendors.
+    education_levels:
+      - k12
+    citation:
+      source_url: https://dpi.wi.gov/digital-learning/ai-guidance/ai-guidance-district-it-professionals
+      locator: '3. Evaluate AI Technologies: Tools, Vendors, and Procurement'
+      quote: A consistent review process helps districts make informed decisions before purchasing, enabling,
+        or expanding AI tools. The process should apply to standalone AI products, and AI features added
+        to existing services.
+related:
+  - us-wi-dpi-ai-families-community-guidance
+  - us-wi-dpi-ai-student-services-guidance
+  - us-wi-dpi-ai-guidance-k12-library-education
+sources:
+  - url: https://dpi.wi.gov/digital-learning/ai-guidance/ai-guidance-district-it-professionals
+    title: AI Guidance for District IT Professionals
+    publisher: Wisconsin Department of Public Instruction
+    kind: official
+    accessed: "2026-12-22"
+  - url: https://dpi.wi.gov/imt/ai-guidance/wisconsins-dpi-ai-guidance-hub
+    publisher: Wisconsin Department of Public Instruction
+    kind: official
+    accessed: "2026-12-22"
+verification:
+  status: machine-verified
+  last_verified: "2026-12-22"
+  method: change-watcher
+  notes: Found by the change watcher on https://dpi.wi.gov/imt/ai-guidance/wisconsins-dpi-ai-guidance-hub
+    (observed 2026-12-19); fields checked against the source text by claude-opus-5-5.
