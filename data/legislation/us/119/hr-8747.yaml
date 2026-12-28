@@ -68,10 +68,24 @@ actions:
     actor: lower
     classification:
       - committee-passage
+  - date: "2026-12-21"
+    description: Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-944.
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-21"
+    description: Placed on the Union Calendar, Calendar No. 823.
+    actor: lower
+    classification:
+      - other
 versions:
   - note: Introduced
     date: "2026-06-02"
     url: https://www.congress.gov/119/bills/hr8747/BILLS-119hr8747ih.pdf
+    media_type: application/pdf
+  - note: Introduced
+    date: "2026-12-23"
+    url: https://www.congress.gov/119/bills/hr8747/BILLS-119hr8747rh.pdf
     media_type: application/pdf
 external_ids:
   legiscan_bill_id: 2149407

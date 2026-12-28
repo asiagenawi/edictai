@@ -1,0 +1,60 @@
+# Roundup. Each [n] in the text is a note below; notes name a record by its id, and the
+# jurisdiction, identifier, title, status, quote and link are read from the data at build time.
+title: "AI education policy, late November to December 2026"
+dek: "The House passed H.R. 5584, a K-12 AI literacy grants bill, on December 14. Edictai's records show nine records with activity in the period: seven bills and resolutions, all in committee and none enacted, and two current federal documents."
+type: "Roundup"
+published: "2026-12-28"
+data_release: "December 2026"
+caption: "Federal, Michigan and New Jersey records with AI education activity from November 30 to December 27, as recorded by Edictai in December 2026."
+sketch_note: "passed by voice vote"
+drawing: "calendar"
+brief:
+  - "The House passed H.R. 5584 by voice vote on December 14, and it was referred to the Senate Commerce, Science, and Transportation committee the next day."
+  - "A House committee reported H.R. 8747, which would let federal enrichment funds pay for AI instruction and staff training."
+  - "Michigan's SB 1239 would require districts and public school academies to adopt AI policies by August 1, 2027."
+  - "New Jersey resolutions urge Google and other companies to let districts turn off AI features without losing other products."
+body:
+  - p: "H.R. 5584, the LIFT AI Act, would let the National Science Foundation make competitive, merit-reviewed awards to colleges and nonprofits to develop K-12 AI literacy curricula, instructional materials, teacher professional development and evaluation methods [1]. The House passed it by voice vote on December 14, and on December 15 it was referred to the Senate Committee on Commerce, Science, and Transportation [1]."
+  - p: "This roundup lists what happened from November 30 to December 27, 2026, not what it means. As of December 28, 2026, Edictai's records show nine records with activity in the period across three jurisdictions: the United States, New Jersey and Michigan. Seven are bills or resolutions, all in committee and none enacted, and two are current federal documents."
+  - table:
+      title: "Actions on AI education records, November 30 to December 27, 2026"
+      source: "Edictai records, December 2026."
+      columns: ["Date", "Jurisdiction", "Record", "Action"]
+      rows:
+        - ["3 Dec", "Michigan", { record: us-mi-2025-2026-sb-1239 }, "Introduced, referred to Committee on Education"]
+        - ["4 Dec", "United States", { record: us-fr-2026-24677, text: "Notice of rescission of guidance documents" }, "Published"]
+        - ["7 Dec", "New Jersey", { record: us-nj-2026-2027-a-5529 }, "Reported out of Assembly committee with amendments"]
+        - ["10 Dec", "New Jersey", { record: us-nj-2026-2027-ajr-204 }, "Introduced, referred to Assembly Education Committee"]
+        - ["10 Dec", "New Jersey", { record: us-nj-2026-2027-sjr-167 }, "Introduced, referred to Senate Education Committee"]
+        - ["14 Dec", "United States", { record: us-119-hr-5584 }, "Passed House by voice vote"]
+        - ["15 Dec", "United States", { record: us-119-hr-11453 }, "Introduced, referred to three House committees"]
+        - ["21 Dec", "United States", { record: us-119-hr-8747 }, "Reported, amended, by Education and Workforce Committee"]
+        - ["21 Dec", "United States", { record: us-fr-2026-25945, text: "Upward Bound competition notice" }, "Published"]
+  - h: "Two federal AI literacy bills advance in the House"
+  - p: "H.R. 5584 was introduced on September 26, 2025. On December 14 the House Committee on Science, Space, and Technology reported it, and the House considered and passed it the same day under a suspension of the rules [1]. Award funds could also support AI literacy professional development, including mentoring, for state and local educational agencies, principals and educators [2]."
+  - p: "H.R. 8747, the K–12 AI Literacy and Readiness Act of 2026, was reported with amendments by the House Committee on Education and Workforce on December 21 and placed on the Union Calendar [3]. It would amend the Elementary and Secondary Education Act so that state Student Support and Academic Enrichment funds may be used for instruction on using AI in a way that is safe, effective and responsible [3]."
+  - p: "H.R. 8747 would add the same instruction to the allowable local uses of those funds [4]. Funds could also give teachers, paraprofessionals, school librarians and media personnel, specialized instructional support personnel and administrators the knowledge and skills to use AI and to teach its use, including through professional development [5]."
+  - h: "An Education Department grant notice"
+  - p: "On December 21, the U.S. Department of Education published a notice announcing the FY 2027 Upward Bound grant competition, which the Department of Labor administers for the Department of Education [6]. The notice lists \"Advancing Artificial Intelligence in Education\" among the competition's priorities [6]."
+  - h: "Michigan: a district AI policy requirement"
+  - p: "Senator Jeff Irwin introduced SB 1239 on December 3, and it was referred to the Committee on Education [7]. The bill would require the boards of school districts, intermediate school districts and public school academies to develop policies on AI use by school personnel and pupils by August 1, 2027 [7]."
+  - p: "Each policy would have to set guidelines on AI in grading, and if those guidelines allow AI to evaluate pupils' work, that use would have to be disclosed to pupils and comply with state and federal privacy laws [8]. Policies would also set disciplinary measures and an appeal process for pupils suspected of improper AI use [9]. Each would include a plan for training school personnel on proper AI use [10]."
+  - h: "New Jersey: human school staff and AI features in classroom technology"
+  - p: "A 5529 was reported out of an Assembly committee with amendments on December 7 and given a second reading [11]. The bill would require public school employees, and contractors working in public schools, to be natural persons. This includes staff at charter and renaissance schools [11]. The sponsor's statement says the intent is for interactions between students and school personnel to be conducted by people rather than AI [11]."
+  - p: "AJR 204 and SJR 167 were introduced on December 10 and referred to the Assembly and Senate Education Committees [12] [13]. The two resolutions carry the same title and the same urging clause. They urge Google and other technology companies to let school districts disable AI features in all educational technology products without losing access to other products [12] [13]. As resolutions, they urge action rather than require it."
+  - h: "What comes next"
+  - p: "In Michigan, the August 1, 2027 policy deadline would apply only if SB 1239 is enacted [7]. In Congress, H.R. 8747 is on the House Union Calendar [3]. H.R. 5584 now sits with the Senate Committee on Commerce, Science, and Transportation [1]. Of the bills and resolutions active in this period, it is the only one in Edictai's records to have passed a chamber, and Senate action would be its next step."
+notes:
+  - record: us-119-hr-5584
+  - { record: us-119-hr-5584, provision: 1 }
+  - record: us-119-hr-8747
+  - { record: us-119-hr-8747, provision: 1 }
+  - { record: us-119-hr-8747, provision: 2 }
+  - record: us-fr-2026-25945
+  - record: us-mi-2025-2026-sb-1239
+  - { record: us-mi-2025-2026-sb-1239, provision: 2 }
+  - { record: us-mi-2025-2026-sb-1239, provision: 1 }
+  - { record: us-mi-2025-2026-sb-1239, provision: 3 }
+  - record: us-nj-2026-2027-a-5529
+  - record: us-nj-2026-2027-ajr-204
+  - record: us-nj-2026-2027-sjr-167
