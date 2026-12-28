@@ -91,10 +91,61 @@ actions:
     actor: lower
     classification:
       - committee-passage
+  - date: "2026-12-14"
+    description: Reported by the Committee on Science, Space, and Technology. H. Rept. 119-929.
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-14"
+    description: Placed on the Union Calendar, Calendar No. 814.
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-14"
+    description: Mr. Babin moved to suspend the rules and pass the bill.
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-14"
+    description: 'Considered under suspension of the rules. (consideration: CR H7118-7120)'
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-14"
+    description: DEBATE - The House proceeded with forty minutes of debate on H.R. 5584.
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-14"
+    description: 'On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR
+      H7118)'
+    actor: lower
+    classification:
+      - other
+  - date: "2026-12-14"
+    description: Motion to reconsider laid on the table Agreed to without objection.
+    actor: lower
+    classification:
+      - deferral
+  - date: "2026-12-15"
+    description: Received in the Senate and Read twice and referred to the Committee on Commerce, Science,
+      and Transportation.
+    actor: upper
+    classification:
+      - reading-2
+      - referral-committee
 versions:
   - note: Introduced
     date: "2025-10-04"
     url: https://www.congress.gov/119/bills/hr5584/BILLS-119hr5584ih.pdf
+    media_type: application/pdf
+  - note: Introduced
+    date: "2026-12-15"
+    url: https://www.congress.gov/119/bills/hr5584/BILLS-119hr5584rh.pdf
+    media_type: application/pdf
+  - note: Engrossed
+    date: "2026-12-15"
+    url: https://www.congress.gov/119/bills/hr5584/BILLS-119hr5584eh.pdf
     media_type: application/pdf
 external_ids:
   legiscan_bill_id: 2045181

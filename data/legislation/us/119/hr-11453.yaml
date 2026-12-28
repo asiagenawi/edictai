@@ -1,0 +1,53 @@
+id: us-119-hr-11453
+jurisdiction: us
+session: "119"
+identifier: H.R. 11453
+title: AI Safety Commission Act Artificial Intelligence Safety Commission Act
+classification: bill
+education_levels:
+  - k12
+  - postsecondary
+topics:
+  - equity-access
+summary: Establishes an AI safety commission and sets duties for developers and deployers of high-risk
+  AI systems that make or influence consequential decisions. The definition of consequential decisions
+  covers decisions about education.
+sponsors:
+  - name: Robert Menendez
+    primary: true
+    party: D
+    chamber: lower
+actions:
+  - date: "2026-12-15"
+    description: Introduced in House
+    actor: lower
+    classification:
+      - introduction
+  - date: "2026-12-15"
+    description: Referred to the Committee on Energy and Commerce, and in addition to the Committees on
+      Oversight and Government Reform, and Science, Space, and Technology, for a period to be subsequently
+      determined by the Speaker, in each case for consideration of such provisions as fall within the
+      jurisdiction of the committee concerned.
+    actor: lower
+    classification:
+      - referral-committee
+versions:
+  - note: Introduced
+    date: "2026-12-22"
+    url: https://www.congress.gov/119/bills/hr11453/BILLS-119hr11453ih.pdf
+    media_type: application/pdf
+external_ids:
+  legiscan_bill_id: 2169542
+sources:
+  - url: https://www.congress.gov/bill/119th-congress/house-bill/11453/all-info
+    title: H.R. 11453 bill page
+    kind: official
+    accessed: "2026-12-28"
+  - url: https://www.congress.gov/119/bills/hr11453/BILLS-119hr11453ih.pdf
+    title: H.R. 11453 text (Introduced)
+    kind: official
+    accessed: "2026-12-28"
+verification:
+  status: unverified
+  notes: Actions, sponsors, and versions from the LegiScan API (https://legiscan.com), CC BY 4.0; scope,
+    codes, summary, and provisions by the classifier from the bill text. No quoted provisions.
